@@ -5,3 +5,16 @@ body.course-browser .explorer-layout{display:block}body.course-browser .filter-p
 
 body.course-browser main.course-page{width:calc(100% - 40px);max-width:1200px;margin-inline:auto}body.course-browser .catalog-guidance{margin:12px 0}body.course-browser .filter-panel{padding:12px 16px}
 @media(max-width:600px){body.course-browser main.course-page{width:calc(100% - 24px)}}
+
+/* Keep discovery controls visible beside real course cards. */
+body.course-browser .explorer-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+body.course-browser .filter-panel form,body.course-browser .extra-filters[open]{grid-template-columns:minmax(0,1fr)}
+body.course-browser .catalog-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+body.course-browser .catalog-results .course-card{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--white);box-shadow:var(--shadow)}
+body.course-browser .catalog-results .course-card:has(.compare-check input:checked){border:2px solid var(--blue);background:var(--white);box-shadow:var(--shadow)}
+body.course-browser .catalog-results .course-card h3{margin:4px 0;font-size:1.15rem}
+body.course-browser .catalog-results .course-card .card-actions{align-self:stretch;display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:10px;min-width:0}
+body.course-browser .catalog-results .course-card-top{flex-wrap:wrap}
+body.course-browser .catalog-results .quick-add form{flex-wrap:wrap}
+@media(max-width:1000px){body.course-browser .catalog-results{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){body.course-browser .explorer-layout{grid-template-columns:minmax(0,1fr)}body.course-browser .filter-panel{margin-bottom:0}}

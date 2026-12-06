@@ -65,6 +65,18 @@ try:
             for width in (390, 1440):
                 page.set_viewport_size({'width': width, 'height': 960})
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (path, width)
+        page.goto(base + '/courses')
+        expect(page.locator('.filter-panel [name=subject]')).to_be_visible()
+        for width in (390, 1440):
+            page.set_viewport_size({'width': width, 'height': 960})
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            assert page.locator('.catalog-results .course-card').first.evaluate("el => getComputedStyle(el).display === 'flex' && getComputedStyle(el).backgroundColor !== 'rgba(0, 0, 0, 0)'")
+        page.locator('.filter-panel [name=subject]').select_option(label='Math')
+        page.get_by_role('button', name='Apply filters', exact=True).click()
+        expect(page.locator('.catalog-results .course-card').first).to_be_visible()
+        for subject in page.locator('.catalog-results .course-card .course-meta').all_text_contents():
+            assert 'Math' in subject, subject
+        page.goto(base + '/cookies')
         expect(page.locator('#notice-contents')).to_be_visible()
         expect(page.locator('[data-storage-status]')).to_contain_text('No browser plan saved')
         assert not errors, errors

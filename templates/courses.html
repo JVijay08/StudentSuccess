@@ -34,7 +34,7 @@
     {% endwith %}
 
     <section class="explorer-layout">
-      <details class="filter-panel"><summary>Filter courses</summary>
+      <details class="filter-panel" open><summary>Filter courses</summary>
 
         <form action="{{ url_for('courses.course_explorer') }}" method="post" data-nonpersonal-form data-optional-confirmation>{% include '_csrf_field.html' %}{% include '_navigation_fields.html' %}
           <label class="catalog-search">Search courses
