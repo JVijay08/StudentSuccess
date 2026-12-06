@@ -3,7 +3,7 @@
   <details open id="tutorial-panel">
     <summary><span class="tutorial-progress">Tutorial {{ tutorial.index + 1 }} of {{ tutorial.total }}</span><strong>{{ tutorial.title }}</strong><span class="tutorial-expand">Instructions</span></summary>
     <div class="tutorial-content"><progress max="{{ tutorial.total }}" value="{{ tutorial.index + 1 }}" aria-label="Tutorial section position">Section {{ tutorial.index + 1 }} of {{ tutorial.total }}</progress>
-      <p>{{ tutorial.description }}</p>
+      <div class="tutorial-dots" aria-hidden="true">{% for step in tutorial.steps %}<i{% if loop.index0 == tutorial.index %} class="current"{% endif %}></i>{% endfor %}</div><p>{{ tutorial.description }}</p>
       <p class="tutorial-hint" role="status" id="tutorial-hint">Try the controls on the page. You can skip an exercise with Next section.</p>
       <noscript><p>Follow the instructions above to find each control. Section navigation works without JavaScript; highlighting needs JavaScript.</p></noscript>
       <p><a href="{{ tutorial.url }}">Return to this section</a></p><details class="tutorial-sections"><summary>Jump to a section</summary><form method="post" action="{{ url_for('tutorial.advance') }}"><input type="hidden" name="csrf_token" value="{{ access_csrf_token() }}"><label>Section<select name="step">{% for step in tutorial.steps %}<option value="{{ loop.index0 }}" {% if loop.index0 == tutorial.index %}selected{% endif %}>{{ loop.index }}. {{ step[0] }}</option>{% endfor %}</select></label><button>Go to section</button></form></details>

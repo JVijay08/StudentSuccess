@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-06",
+    "title": "Clearer pages, visible course filters, and easier settings",
+    "category": "Improvements",
+    "summary": "A refreshed interface with searchable help and simpler navigation, while keeping your existing plans.",
+    "highlights": [
+      "Course cards and visible filters are restored; duplicate workload warnings are removed.",
+      "Switch between General, Appearance, Tasks, and Account settings without losing unsaved changes.",
+      "Search FAQs, switch timing charts, and follow calendar-app setup guidance.",
+      "Read policies with section navigation, inspect browser storage, and prepare an export before deletion."
+    ]
+  },
+  {
     "date": "2026-10-31",
     "title": "Bring your plan with you and focus on today",
     "category": "New features",

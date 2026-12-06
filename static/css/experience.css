@@ -1,0 +1,78 @@
+/* Page-scoped refinements: preserve the course explorer's cards and controls. */
+body .experience-pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+body .experience-pills button{min-height:44px;width:auto;padding:8px 14px;border:1px solid var(--line);border-radius:24px;background:var(--white);color:var(--ink);font:inherit;cursor:pointer}
+body .experience-pills button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 -3px var(--blue);font-weight:700}
+body.fieldnotes-landing .landing-feature-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+body.fieldnotes-landing .landing-feature-list>div{display:block;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--white);box-shadow:var(--shadow)}
+body.fieldnotes-landing .landing-feature-list dt{display:flex;flex-direction:column;align-items:start;gap:12px;margin-bottom:16px}
+body.fieldnotes-landing .landing-feature-list dd{margin:0;line-height:1.65}
+body.fieldnotes-landing .developer-section{padding:28px;border:1px solid var(--line);border-radius:14px;background:var(--white);gap:28px}
+body.fieldnotes-landing .landing-section{margin-block:40px}
+body.features-page main{max-width:1120px;margin:auto}
+body.features-page .feature-showcase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+body.features-page .feature-showcase>.panel{margin:0;min-width:0}
+body.features-page .feature-showcase>.panel{align-self:stretch}
+body.features-page .faq-section,body.features-page .feature-cta{margin-top:24px}
+body.features-page .faq-section details{border-top:1px solid var(--line);padding:14px 0}
+body.features-page .faq-section summary{cursor:pointer;font-weight:650;min-height:44px}
+body.features-page .feature-cta{border-left:5px solid var(--blue)}
+body #welcome-dialog{border-radius:18px;box-shadow:0 24px 80px #101e3340}
+body #welcome-dialog::backdrop{background:#13223866;backdrop-filter:blur(4px)}
+body #welcome-dialog .welcome-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+body #welcome-dialog .welcome-actions form{grid-column:1/-1}
+body #welcome-dialog .welcome-actions button{width:100%}
+body #welcome-dialog .welcome-actions>a{display:block;padding:12px;text-align:center;border:1px solid #718079;border-radius:8px}
+body #welcome-dialog #welcome-close{width:100%}
+body.signin-page .account-sheet{max-width:510px;margin-inline:auto;padding:clamp(22px,5vw,40px);border-radius:16px;box-shadow:var(--shadow-raised)}
+body.signin-page .signin-help{padding-block:10px;color:var(--muted)}
+body .tutorial-dots{display:flex;gap:4px;margin:12px 0}
+body .tutorial-dots i{height:6px;flex:1;min-width:0;border:1px solid var(--line);border-radius:5px;background:var(--paper)}
+body .tutorial-dots .current{background:var(--blue);border-color:var(--blue)}
+body .tutorial-actions{padding-top:12px;border-top:1px solid var(--line);gap:12px}
+body #park-dialog{width:min(620px,calc(100% - 28px));border-radius:16px;box-shadow:0 24px 80px #101e3340}
+body #park-dialog .thought-storage{padding:12px;border-left:4px solid var(--blue);background:var(--paper)}
+body #park-dialog .thought-actions{display:flex;flex-wrap:wrap;gap:12px;margin-block:12px}
+body #park-dialog .thought-actions button{flex:1;min-width:150px}
+body .timing-charts.experience-tabbed{display:block}
+body [data-task-subject]{border-inline-start:4px solid var(--course-color,var(--line))}
+body .preparation-marker{display:inline-block;padding:4px 9px;border:1px solid currentColor;border-radius:20px;color:var(--ink);background:var(--paper)}
+body .daily-empty{padding:20px;border:1px dashed var(--line);border-radius:12px;background:var(--paper)}
+body.ai-workspace .ai-planner>.panel{border-radius:16px;box-shadow:var(--shadow-raised)}
+body.ai-workspace [data-prompt-buttons] button{border-radius:24px;border:1px solid var(--line);min-height:44px;padding:10px 14px;background:var(--paper);color:var(--ink)}
+body.ai-workspace .ai-usage{padding:12px 16px;border:1px solid var(--line);border-radius:10px;margin:16px 0}
+body .prerequisite-review{padding:12px;border-left:4px solid var(--amber);background:var(--paper)}
+body .settings-navigation{position:sticky;top:20px;align-self:start;display:grid;gap:8px;margin:0}
+body .settings-navigation button{text-align:left;width:100%}
+body .settings-sections-layout{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:start}
+body .settings-sections-content{min-width:0}
+body .settings-sections-content #workspace-settings{width:100%;margin:0}
+body .calendar-page .calendar-copies{padding:24px;margin-top:24px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+body .calendar-steps{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:12px}
+body .calendar-steps li{padding-block:6px}
+body .updates-page #update-history{border-left:2px solid var(--line);padding-left:24px;margin-left:8px}
+body .updates-page .release-entry{position:relative}
+body .updates-page .release-entry::before{content:'';position:absolute;width:12px;height:12px;border:3px solid var(--white);border-radius:50%;background:var(--blue);left:-34px;top:26px}
+body .updates-page .release-entry[data-category="New features"]::before{background:var(--green)}
+body .updates-page .release-meta{border-left:3px solid var(--blue);padding-left:10px}
+body .legal-page:has(.notice-layout){max-width:1160px}
+body .notice-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:30px;align-items:start}
+body .notice-layout #notice-contents{position:sticky;top:20px;max-height:calc(100dvh - 40px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--white)}
+body .notice-layout #notice-contents ul{display:block;padding-left:18px}
+body .notice-layout #notice-contents li{margin-block:12px}
+body .notice-layout .legal-sheet{min-width:0;width:100%}
+body .legal-disclosure{border:1px solid var(--line);padding:16px;border-radius:10px;margin:16px 0;background:var(--white)}
+body .legal-disclosure>summary{cursor:pointer;font-weight:700;min-height:44px}
+body .legal-disclosure>summary h2{display:inline;font-size:1.15rem;margin:0;padding:0;border:0}
+body .data-export-card,body .accessibility-action{padding:20px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;background:var(--white)}
+body .data-delete-card{padding:20px;border:2px solid var(--danger,#a83e28);border-radius:10px;margin-block:24px}
+body .deletion-steps li{padding:10px 0}
+body .deletion-preparation label{display:flex;align-items:start;gap:10px;margin:12px 0;font:inherit;text-transform:none;letter-spacing:normal}
+body .deletion-preparation input{width:20px;min-height:20px;flex:none}
+body .keyboard-reference{width:100%;border-collapse:collapse;margin-block:24px}
+body .keyboard-reference th,body .keyboard-reference td{padding:12px;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+body .storage-card{border:1px solid var(--line);border-radius:10px;padding:16px;margin-block:12px;background:var(--white)}
+body .storage-card dt{margin-top:0}
+body .storage-card dd{margin-bottom:0}
+@media(max-width:850px){body.fieldnotes-landing .landing-feature-list,body.features-page .feature-showcase,body .notice-layout,body .settings-sections-layout{grid-template-columns:minmax(0,1fr)}body .notice-layout #notice-contents,body .settings-navigation{position:static;max-height:none}body .settings-navigation{display:flex}body .settings-navigation button{width:auto}body.fieldnotes-landing .developer-section{padding:20px}body .notice-layout{gap:16px}}
+@media(prefers-reduced-motion:no-preference){body.features-page details[open]>p{animation:experience-reveal .15s ease-out}@keyframes experience-reveal{from{opacity:.4}to{opacity:1}}}
+@media print{body .notice-layout{display:block}body #notice-contents,body .experience-pills{display:none!important}}
