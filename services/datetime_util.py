@@ -11,6 +11,13 @@ from zoneinfo import ZoneInfo
 EASTERN = ZoneInfo("America/New_York")
 
 
+def utc(value: datetime) -> datetime:
+    """Treat naive SQLite timestamps as UTC and normalize aware timestamps."""
+    if value.tzinfo is None:
+        return value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
+
+
 def to_utc(datetime_local_str: str, timezone_name: str = "America/New_York") -> datetime:
     """Convert an Eastern-local ISO datetime string to a UTC-aware datetime.
 

@@ -24,7 +24,6 @@ body #welcome-dialog .welcome-actions button{width:100%}
 body #welcome-dialog .welcome-actions>a{display:block;padding:12px;text-align:center;border:1px solid #718079;border-radius:8px}
 body #welcome-dialog #welcome-close{width:100%}
 body.signin-page .account-sheet{max-width:510px;margin-inline:auto;padding:clamp(22px,5vw,40px);border-radius:16px;box-shadow:var(--shadow-raised)}
-body.signin-page .signin-help{padding-block:10px;color:var(--muted)}
 body .tutorial-dots{display:flex;gap:4px;margin:12px 0}
 body .tutorial-dots i{height:6px;flex:1;min-width:0;border:1px solid var(--line);border-radius:5px;background:var(--paper)}
 body .tutorial-dots .current{background:var(--blue);border-color:var(--blue)}

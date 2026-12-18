@@ -37,7 +37,6 @@
         </section>
         <section id="preview-steps" class="notebook-page" hidden><h2>Turn a paper into steps</h2><p class="sample-prompt">&ldquo;Research paper due next Friday&rdquo;</p><button type="button" id="sample-draft" hidden>Show example breakdown</button><div id="sample-draft-result"><p class="landing-small">Example AI draft. Check off a step to try it.</p><ul class="sample-steps">{% for title in ['Choose a topic', 'Collect sources', 'Write an outline', 'Draft the paper', 'Revise and cite sources'] %}<li><label><input type="checkbox" data-sample-step disabled{% if loop.index <= 2 %} checked{% endif %}> <span>{{ title }}</span></label></li>{% endfor %}</ul></div><p id="sample-status" class="landing-small" role="status">2 of 5 steps complete</p></section>
         <section id="preview-courses" class="notebook-page" hidden><p class="landing-small">YOUR COURSES, TOGETHER</p><h2>A semester that fits</h2><p>High school and college courses can share one plan.</p><div class="notebook-row"><strong>AP Biology</strong><span>High school</span></div><div class="notebook-row"><strong>English Composition I</strong><span>Dual enrollment &middot; 3 credits</span></div><div class="notebook-row"><strong>Precalculus</strong><span>High school</span></div><p class="notebook-reason">Compare workload before adding another course. Confirm requirements with your school counselor.</p></section>
-        <p class="notebook-footnote">Interactive sample only. Nothing here is saved or sent to AI.</p>
       </div>
     </section>
 

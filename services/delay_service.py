@@ -5,25 +5,14 @@ no derived values. Start_Delay and Average_Start_Delay are computed on the fly
 from existing Task fields. It is importable without a Flask app context.
 """
 
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
+from services.datetime_util import utc as _as_utc
 
 # Qualifying_Tasks per Group required before any bonus/warning is produced.
 MINIMUM_SAMPLE = 2
 
 # Below this magnitude a delay is reported as "On time".
 _ZERO_TOLERANCE = timedelta(seconds=30)
-
-
-def _as_utc(value: datetime) -> datetime:
-    """Normalize a datetime to timezone-aware UTC.
-
-    SQLite may return naive datetimes even for timezone-aware columns, so treat
-    naive values as UTC before arithmetic. Mirrors the ``_as_utc`` helper in
-    ``services/priority_service.py``.
-    """
-    if value.tzinfo is None:
-        return value.replace(tzinfo=timezone.utc)
-    return value.astimezone(timezone.utc)
 
 
 def start_delay(task) -> "timedelta | None":

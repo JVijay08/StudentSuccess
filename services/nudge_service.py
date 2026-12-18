@@ -6,18 +6,7 @@ the fly from existing Task fields. It is importable without a Flask app context.
 """
 
 from datetime import datetime, timedelta, timezone
-
-
-def _as_utc(value: datetime) -> datetime:
-    """Normalize a datetime to timezone-aware UTC.
-
-    SQLite may return naive datetimes even for timezone-aware columns, so treat
-    naive values as UTC before comparison/arithmetic. Mirrors the ``_as_utc``
-    helpers in ``services/delay_service.py`` and ``services/priority_service.py``.
-    """
-    if value.tzinfo is None:
-        return value.replace(tzinfo=timezone.utc)
-    return value.astimezone(timezone.utc)
+from services.datetime_util import utc as _as_utc
 
 
 def overdue_to_start(tasks, now=None) -> "list[dict]":

@@ -5,7 +5,8 @@ Burn_Rate, Group_Burn_Rate, and Overall_Burn_Rate are computed on the fly from
 existing Task fields. Importable without a Flask app context.
 """
 
-from datetime import datetime, timezone
+from datetime import datetime
+from services.datetime_util import utc as _as_utc
 
 from services import delay_service
 
@@ -17,18 +18,6 @@ MINIMUM_SAMPLE = delay_service.MINIMUM_SAMPLE        # == 2
 # Closed tolerance band: within [0.95, 1.05] estimates are "accurate".
 TOLERANCE_LOW = 0.95
 TOLERANCE_HIGH = 1.05
-
-
-def _as_utc(value: datetime) -> datetime:
-    """Normalize a datetime to timezone-aware UTC.
-
-    Naive values (SQLite returns naive datetimes on read) are treated as UTC.
-    Byte-for-byte identical in behavior to ``delay_service._as_utc``;
-    re-declared locally to avoid depending on another module's private helper.
-    """
-    if value.tzinfo is None:
-        return value.replace(tzinfo=timezone.utc)
-    return value.astimezone(timezone.utc)
 
 
 def is_measurable(task) -> bool:

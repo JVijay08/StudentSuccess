@@ -75,7 +75,9 @@ try:
         page.locator('.deletion-preparation input').first.check()
         expect(page.locator('.deletion-preparation [role=status]')).to_contain_text('1 of 3')
         page.goto(base + '/calendar')
+        page.locator('.calendar-setup > summary').click()
         page.get_by_role('button', name='Apple Calendar', exact=True).click()
+        expect(page.locator('.calendar-setup ol')).to_have_count(1)
         expect(page.locator('.calendar-steps ol')).to_contain_text('New Calendar Subscription')
         for path in ('/features', '/login', '/settings', '/calendar', '/dashboard?view=full', '/courses', '/courses/plan', '/privacy', '/terms-of-service', '/cookies', '/data-deletion', '/accessibility', '/updates'):
             page.goto(base + path)

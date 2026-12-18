@@ -10,8 +10,8 @@ and committing.
 
 from calendar import monthrange
 from datetime import datetime, timedelta, timezone
+from services.datetime_util import utc as _as_utc
 
-from services.datetime_util import EASTERN
 from zoneinfo import ZoneInfo
 
 
@@ -23,19 +23,6 @@ _DAY_DELTAS = {
     "weekly": timedelta(days=7),
     "biweekly": timedelta(days=14),
 }
-
-
-def _as_utc(value: datetime) -> datetime:
-    """Normalize a datetime to timezone-aware UTC.
-
-    SQLite may return naive datetimes even for ``DateTime(timezone=True)``
-    columns, so treat any naive value as UTC before arithmetic. Mirrors the
-    ``_as_utc`` helpers in the other services so recurrence math is robust to
-    naive reads from the database.
-    """
-    if value.tzinfo is None:
-        return value.replace(tzinfo=timezone.utc)
-    return value.astimezone(timezone.utc)
 
 
 def advance(dt: datetime, rule: str, timezone_name: str = 'America/New_York') -> datetime:

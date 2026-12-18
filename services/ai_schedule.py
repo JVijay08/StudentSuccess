@@ -1,10 +1,7 @@
 """Local, bounded scheduling of reviewed AI steps. No calendar data leaves the server."""
 from datetime import datetime, timedelta, timezone
+from services.datetime_util import utc
 from zoneinfo import ZoneInfo
-
-
-def utc(value):
-    return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
 
 
 def busy_intervals(tasks):

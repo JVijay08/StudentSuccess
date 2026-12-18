@@ -17,7 +17,6 @@ from models import StudentProfile, Task
 from services import (
     datetime_util,
     delay_service,
-    priority_service,
     recurrence_service,
     suggestion_service,
 )

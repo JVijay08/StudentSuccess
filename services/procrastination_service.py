@@ -1,10 +1,5 @@
-﻿from datetime import datetime, timezone
-
-
-def _as_utc(value):
-    if value.tzinfo is None:
-        return value.replace(tzinfo=timezone.utc)
-    return value.astimezone(timezone.utc)
+from datetime import datetime, timezone
+from services.datetime_util import utc as _as_utc
 
 
 def explain_procrastination_risk(task, now=None):

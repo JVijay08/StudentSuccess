@@ -1,10 +1,7 @@
 """Explicit, one-way calendar copies. No Google credentials are collected."""
 from datetime import datetime, timedelta, timezone
+from services.datetime_util import utc
 from urllib.parse import urlencode
-
-
-def utc(value):
-    return (value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value).astimezone(timezone.utc)
 
 
 def google_deadline_url(task, timezone_name='America/New_York'):

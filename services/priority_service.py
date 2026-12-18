@@ -1,18 +1,8 @@
 from datetime import datetime, timezone
+from services.datetime_util import utc as _as_utc
 
 from services.task_policy import ranking_key, tier
 from services.procrastination_service import explain_procrastination_risk
-
-
-def _as_utc(value):
-    """Normalize a datetime to timezone-aware UTC for a safe sort comparison.
-
-    Mirrors the pattern in ``procrastination_service`` so naive values stored
-    in the database do not break ordering against timezone-aware values.
-    """
-    if value.tzinfo is None:
-        return value.replace(tzinfo=timezone.utc)
-    return value.astimezone(timezone.utc)
 
 
 def get_prioritized_tasks(tasks, now=None):

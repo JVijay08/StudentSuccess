@@ -3,7 +3,7 @@ import json
 from zoneinfo import ZoneInfo
 from services.datetime_util import to_utc
 from datetime import datetime, timedelta, timezone
-from flask import Blueprint, abort, current_app, flash, g, redirect, render_template, request, session, url_for
+from flask import Blueprint, abort, flash, g, redirect, render_template, request, session, url_for
 from sqlalchemy import update
 from extensions import db
 from models import Task

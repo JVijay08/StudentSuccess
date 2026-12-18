@@ -1,7 +1,10 @@
 from datetime import datetime, timedelta, timezone
+from services.datetime_util import utc as _as_utc
 from zoneinfo import ZoneInfo
 
 from flask import Blueprint, g, redirect, render_template, session, url_for, request
+
+from sqlalchemy.orm import selectinload
 
 from models import StudentProfile, Task
 from services import (
@@ -64,67 +67,12 @@ def _build_course_load_summary(profile):
     return course_service.summarize_course_load(courses)
 
 
-def _as_utc(value):
-    """Normalize a datetime to timezone-aware UTC.
-
-    SQLite may return naive datetimes even for ``DateTime(timezone=True)``
-    columns, so treat any naive value as UTC before arithmetic. Mirrors the
-    helper used in ``services/priority_service.py``.
-    """
-    if value.tzinfo is None:
-        return value.replace(tzinfo=timezone.utc)
-    return value.astimezone(timezone.utc)
-
-
-def _build_success_rate(profile):
-    """Return completion stats for every task owned by ``profile``."""
-    total = Task.query.filter_by(student_profile_id=profile.id).count()
-    completed = Task.query.filter_by(
-        student_profile_id=profile.id, status="completed"
-    ).count()
+def _build_success_rate(tasks):
+    """Count all assignments and steps already loaded for this dashboard."""
+    total = len(tasks)
+    completed = sum(task.status == "completed" for task in tasks)
     percent = round(completed / total * 100, 1) if total else None
     return {"completed": completed, "total": total, "percent": percent}
-
-
-def _build_start_delay_summary(profile):
-    """Summarize mean start delay per subject for completed tasks.
-
-    Only completed tasks that have both ``planned_start_at`` and ``started_at``
-    are eligible. The delay is ``started_at - planned_start_at`` measured in
-    hours. Results are grouped by subject (``"No subject"`` when missing).
-    """
-    eligible_tasks = Task.query.filter(
-        Task.student_profile_id == profile.id,
-        Task.status == "completed",
-        Task.planned_start_at.isnot(None),
-        Task.started_at.isnot(None),
-        Task.timing_excluded.is_(False),
-    ).all()
-
-    grouped = {}
-    for task in eligible_tasks:
-        subject = delay_service.group_key(task) if task.subject else "No subject"
-        delta = _as_utc(task.started_at) - _as_utc(task.planned_start_at)
-        grouped.setdefault(subject, []).append(delta.total_seconds() / 3600)
-
-    summary = []
-    for subject, delays in grouped.items():
-        mean_hours = round(sum(delays) / len(delays), 1)
-        if mean_hours > 0:
-            label = "started late on average"
-        elif mean_hours < 0:
-            label = "started early on average"
-        else:
-            label = "on time on average"
-        summary.append(
-            {
-                "subject": subject,
-                "mean_delay_hours": mean_hours,
-                "label": label,
-            }
-        )
-
-    return summary
 
 
 @main_bp.get("/")
@@ -224,7 +172,6 @@ def dashboard():
     active_task_count = 0
     prioritized_tasks = []
     success_rate = {"completed": 0, "total": 0, "percent": None}
-    start_delay_summary = []
     start_history = []
     overdue_tasks = []
     estimate_accuracy = {"groups": [], "overall": None}
@@ -235,7 +182,7 @@ def dashboard():
 
     if profile is not None:
         course_load = _build_course_load_summary(profile) if settings.academic_context != "college" else None
-        all_tasks = Task.query.filter_by(
+        all_tasks = Task.query.options(selectinload(Task.children)).filter_by(
             student_profile_id=profile.id
         ).all()
         active_task_count = sum(
@@ -247,8 +194,7 @@ def dashboard():
             row["due_at_display"] = _format_local(
                 row["task"].due_at, settings, include_time=True
             )
-        success_rate = _build_success_rate(profile)
-        start_delay_summary = _build_start_delay_summary(profile) if settings.time_tracking_enabled else []
+        success_rate = _build_success_rate(all_tasks)
         start_history = _build_start_history(profile, settings) if settings.time_tracking_enabled else []
         estimate_accuracy = {
             "groups": burn_rate_service.group_burn_rates(all_tasks) if settings.time_tracking_enabled else [],
@@ -301,9 +247,10 @@ def dashboard():
 
     today_rows, overdue_rows = daily_task_rows(prioritized_tasks, settings.timezone_name)
     from services.study_insights import study_insights
-    tomorrow = datetime.now(ZoneInfo(settings.timezone_name)).date() + timedelta(days=1)
+    planner_zone = ZoneInfo(settings.timezone_name)
+    tomorrow = datetime.now(planner_zone).date() + timedelta(days=1)
     tomorrow_rows = [row for row in prioritized_tasks if any(
-        value and _as_utc(value).astimezone(ZoneInfo(settings.timezone_name)).date() == tomorrow
+        value and _as_utc(value).astimezone(planner_zone).date() == tomorrow
         for value in (row['task'].due_at, row['task'].planned_start_at))]
     insights = study_insights(all_tasks, settings, profile.study_hours_per_week if profile else 0)
     return render_template(
@@ -315,7 +262,6 @@ def dashboard():
         active_task_count=active_task_count,
         prioritized_tasks=prioritized_tasks,
         success_rate=success_rate,
-        start_delay_summary=start_delay_summary,
         start_history=start_history,
         overdue_tasks=overdue_tasks,
         estimate_accuracy=estimate_accuracy,

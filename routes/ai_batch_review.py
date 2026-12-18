@@ -12,7 +12,6 @@ from models.ai_planning import AIDraft
 from services import ai_planning as ai, ai_task_batch as batch
 from services.access_service import verify_csrf
 from services.settings_service import get_or_create_settings
-from services.datetime_util import to_utc
 from services.recurrence_service import bounded_dates, advance
 from services.ai_schedule import busy_intervals
 

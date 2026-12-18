@@ -104,24 +104,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }); categorySelect.after(controls); categorySelect.hidden = true;
   }
 
-  const subscription = document.querySelector('.calendar-subscription');
+  const subscription = document.querySelector('.calendar-subscription .calendar-setup');
   if (subscription) {
     const section = document.createElement('section'); section.className = 'calendar-steps';
     const heading = document.createElement('h3'); heading.textContent = 'Connect your calendar';
     const body = document.createElement('ol');
     const instructions = {
-      'Google Calendar': ['Create and copy your private link above.', 'On a computer, open Other calendars → + → From URL.', 'Paste your link and add the calendar.'],
-      'Apple Calendar': ['Create and copy your private link above.', 'Choose the calendar app’s subscription option (on Mac: File → New Calendar Subscription).', 'Paste the link, then review and save the subscription.'],
-      'Outlook': ['Create and copy your private link above.', 'In Outlook on the web, choose Add calendar → Subscribe from web.', 'Paste the link, name the calendar, then import it.']
+      'Google Calendar': ['With calendar export enabled in your account, create and copy your private link.', 'On a computer, open Other calendars → + → From URL.', 'Paste your link and add the calendar.'],
+      'Apple Calendar': ['With calendar export enabled in your account, create and copy your private link.', 'Choose the calendar app’s subscription option (on Mac: File → New Calendar Subscription).', 'Paste the link, then review and save the subscription.'],
+      'Outlook': ['With calendar export enabled in your account, create and copy your private link.', 'In Outlook on the web, choose Add calendar → Subscribe from web.', 'Paste the link, name the calendar, then import it.']
     };
     const render = name => {body.replaceChildren(); instructions[name].forEach(text => {const li = document.createElement('li'); li.textContent = text; body.append(li);});};
     section.append(heading, pills(Object.keys(instructions), 'Calendar app', render), body);
-    const note = document.createElement('p'); note.textContent = 'Menus vary by device and version. Your calendar controls refresh timing. This guide does not connect an account automatically.'; section.append(note);
+    const note = document.createElement('p'); note.textContent = 'Menus vary by device and version.'; section.append(note);
     const help = document.createElement('p'); help.textContent = 'Official setup help: ';
     [['Google', 'https://support.google.com/calendar/answer/37100'], ['Apple', 'https://support.apple.com/guide/calendar/icl1022/mac'], ['Outlook', 'https://support.microsoft.com/en-us/outlook/add-a-calendar-in-outlook-com-or-outlook-on-the-web']].forEach(([name, url]) => {
       const link = document.createElement('a'); link.href = url; link.textContent = name; help.append(link, ' ');
     }); section.append(help);
-    subscription.append(section); render('Google Calendar');
+    subscription.querySelector('ol').replaceWith(section); render('Google Calendar');
   }
 
   const sheet = document.querySelector('.legal-sheet');

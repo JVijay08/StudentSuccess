@@ -1,15 +1,12 @@
 """Shared task limits, deterministic ordering, and exact work blocks."""
 from datetime import datetime, timezone
+from services.datetime_util import utc
 
 MAX_TASK_MINUTES = 10080
 
 
 def subject_key(value):
     return " ".join((value or "").split()).casefold()
-
-
-def utc(value):
-    return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
 
 
 def tier(task, now=None):
