@@ -3,6 +3,24 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from services.task_policy import utc, subject_key
+from statistics import median
+
+
+def estimate_history(work_items):
+    """Use the median ratio of recent recorded work to resist outliers."""
+    groups = defaultdict(list)
+    for task in work_items:
+        key = subject_key(task.subject)
+        if (key and task.status == 'completed' and task.completed_at and
+                not task.timing_excluded and (task.actual_minutes or 0) > 0
+                and task.estimated_minutes > 0):
+            groups[key].append((utc(task.completed_at), task.actual_minutes / task.estimated_minutes))
+    result = {}
+    for key, records in groups.items():
+        if len(records) >= 3:
+            recent = sorted(records, reverse=True)[:10]
+            result[key] = dict(count=len(recent), ratio=median(r for _, r in recent))
+    return result
 
 
 def study_insights(tasks, settings, budget, now=None):

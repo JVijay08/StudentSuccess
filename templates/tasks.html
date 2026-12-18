@@ -61,6 +61,8 @@
         <label>Estimated minutes
           <input type="number" name="estimated_minutes" min="1" max="{{ MAX_TASK_MINUTES }}" value="{{ form_data.get('estimated_minutes', '') }}" required>
         </label>
+        {% if calibration %}<aside id="estimate-tip" class="feature-note" hidden><span role="status"></span> <button type="button" class="secondary">Use suggestion</button></aside>
+        <script type="application/json" id="estimate-history">{{ calibration|tojson }}</script>{% endif %}
         <div class="due-shortcuts" data-planner-today="{{ repeat_today }}" hidden><button type="button" class="secondary" data-due-offset="0">Today</button><button type="button" class="secondary" data-due-offset="1">Tomorrow</button><button type="button" class="secondary" data-due-offset="7">In a week</button></div>
         <details class="schedule-options" {% if form_data.get('recurrence_rule') %}open{% endif %}><summary>Time &amp; repeating schedule</summary>        <label>Due time (optional)<input type="time" name="due_time" value="{{ form_data.get('due_time', '') }}"><small>11:59 PM by default, in {{ settings.timezone_name }}.</small></label>
         <input type="hidden" name="repeat_mode" value="bounded">

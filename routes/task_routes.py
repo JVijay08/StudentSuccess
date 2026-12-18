@@ -14,6 +14,7 @@ from flask import (
 
 from extensions import db
 from models import StudentProfile, Task
+from services.study_insights import estimate_history
 from services import (
     datetime_util,
     delay_service,
@@ -283,6 +284,7 @@ def tasks():
         archive_count=archive_count, archive_page=archive_page, archive_pages=archive_pages,
         progress_done=progress_done, progress_total=len(work_items),
         projects=[t for t in all_tasks if t.children and t.status != "completed"],
+        calibration=estimate_history(work_items) if settings.time_tracking_enabled else {},
         saved_courses=sorted(set(course_names)),
         subject_suggestions=sorted(set(course_names) | {t.subject for t in all_tasks if t.subject} | {"Math", "Science", "English", "History", "Computer Science"}),
         sort=sort,
@@ -404,7 +406,7 @@ def start_task(task_id):
     task.status = "in_progress"
     _sync_parent(task)
     db.session.commit()
-    if request.form.get('focus_minutes') == '5':
+    if request.form.get('focus_minutes') in {'5', '15', '25', '45', '60'}:
         session['focus_starter'] = dict(task_id=task.id, title=task.title,
                                        minutes=int(request.form['focus_minutes']))
         return redirect(url_for('main.dashboard'))

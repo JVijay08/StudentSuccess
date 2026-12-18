@@ -55,3 +55,30 @@
   ['recurrence_rule','repeat_start','due_at','due_time'].forEach(name=>form.elements[name].addEventListener('change',update));
   update();
 })();
+
+(() => {
+  const tip = document.getElementById('estimate-tip');
+  if (!tip) return;
+  const data = JSON.parse(document.getElementById('estimate-history').textContent);
+  const form = document.getElementById('task-form');
+  const {estimated_minutes: minutes, subject, saved_course: course} = form.elements;
+  let suggested;
+  function refresh() {
+    const key = (course?.value || subject.value).trim().replace(/\s+/g, ' ').toLowerCase();
+    const sample = Object.hasOwn(data, key) && data[key];
+    tip.hidden = true;
+    if (!sample || !minutes.value || !minutes.validity.valid) return;
+    suggested = Math.round(Number(minutes.value) * sample.ratio);
+    if (suggested < 1 || suggested > Number(minutes.max) || Math.abs(suggested - Number(minutes.value)) < 5) return;
+    tip.querySelector('span').textContent = 'Across ' + sample.count + ' recent tasks in this subject, your median recorded time was ' + sample.ratio.toFixed(2) + '? the estimate. Budget ' + suggested + ' minutes?';
+    tip.hidden = false;
+  }
+  [minutes, subject, course].forEach(field => field?.addEventListener('input', refresh));
+  tip.querySelector('button').addEventListener('click', () => {
+    minutes.value = suggested;
+    minutes.dispatchEvent(new Event('change', {bubbles:true}));
+    tip.hidden = true;
+    minutes.focus();
+  });
+  refresh();
+})();

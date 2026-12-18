@@ -5,12 +5,16 @@
 </div>
 <dialog id="focus-dialog" aria-labelledby="focus-heading">
 <div class="focus-dialog-top"><p>Focus session</p><button type="button" class="secondary" data-focus-close>Back to dashboard</button></div>
-<h2 id="focus-heading">One task, five minutes.</h2>
-<p>Just do five minutes. You can stop when the timer ends.</p>
+<h2 id="focus-heading">Focus session</h2>
+<p id="focus-length"></p>
 <output id="focus-time" aria-live="off" aria-label="Time remaining">05:00</output>
 <p id="focus-status" role="status"></p>
 <div class="focus-controls"><button type="button" id="focus-pause">Pause</button><button type="button" class="secondary" id="focus-more">Start 5 more minutes</button><button type="button" class="secondary" data-park-open>Park a thought</button><button type="button" class="secondary" id="focus-end">End session</button></div>
-<p class="focus-help">This timer does not complete your task or record actual minutes. Closing this view keeps the timer running; End session clears it.</p>
+<p class="focus-help">Closing this view keeps the timer running. End session clears it without completing your task.</p>
+<details id="focus-review" hidden><summary>Review time &amp; complete task</summary>
+<form method="post">{% include '_csrf_field.html' %}
+<label>Total minutes worked on this task<input name="actual_minutes" type="number" min="1" max="{{ MAX_TASK_MINUTES }}" required></label>
+<p class="focus-help">The suggestion excludes pauses. Adjust it for breaks or earlier work before saving.</p><button>Save time &amp; complete task</button></form></details>
 </dialog>
 <dialog id="park-dialog" aria-labelledby="park-heading">
 <div class="focus-dialog-top"><h2 id="park-heading">Park it for later</h2><button type="button" class="secondary" id="park-close">Close</button></div>

@@ -44,7 +44,7 @@ try:
   page.locator('#focus-dialog [data-park-open]').click()
   audit_dialog()
   page.locator('#park-text').fill('<script>not executable</script> Remember library books')
-  page.locator('#park-form button').click();expect(page.locator('#park-list')).to_contain_text('Remember library books')
+  page.locator('#park-form button:not([type=button])').click();expect(page.locator('#park-list')).to_contain_text('Remember library books')
   assert page.locator('#park-list script').count()==0
   for width in [320,390,1440]:
    page.set_viewport_size({'width':width,'height':900});assert not page.evaluate(BOUNDS)
@@ -55,6 +55,42 @@ try:
   page.reload();page.locator('#resume-focus').click();expect(page.locator('#focus-time')).to_have_text('00:00');expect(page.locator('#focus-status')).to_contain_text('Five minutes done')
   page.locator('#focus-end').click();expect(page.locator('#resume-focus')).not_to_be_visible()
   with app.app_context(): assert Task.query.filter_by(status='in_progress').count()>=1
+  page.locator('#focus-picker > summary').click()
+  page.locator('#focus-picker [name=focus_minutes]').select_option('25')
+  page.locator('#focus-picker button').click()
+  expect(page.locator('#focus-length')).to_contain_text('25 minute')
+  page.evaluate('''() => {
+    const key='studentsuccess-focus-'+document.querySelector('[data-focus-user]').dataset.focusUser;
+    const timer=JSON.parse(sessionStorage.getItem(key));
+    timer.end=Date.now()-1000;
+    sessionStorage.setItem(key,JSON.stringify(timer));
+  }''')
+  page.reload()
+  page.locator('#resume-focus').click()
+  page.locator('#focus-review summary').click()
+  minutes=page.locator('#focus-review [name=actual_minutes]')
+  expect(minutes).to_have_value('25')
+  minutes.fill('23')
+  page.locator('#focus-review button').click()
+  page.wait_for_load_state('domcontentloaded')
+  with app.app_context():
+   assert Task.query.filter_by(status='completed',actual_minutes=23).count() >= 1
+   from datetime import datetime, timezone
+   for recorded in (40, 40, 500):
+    db.session.add(Task(student_profile_id=Task.query.first().student_profile_id,
+      title='Prior work',subject='Calibration sample',status='completed',
+      estimated_minutes=20,actual_minutes=recorded,completed_at=datetime.now(timezone.utc),
+      due_at=datetime.now(timezone.utc)))
+   db.session.commit()
+  page.goto(base+'/tasks')
+  page.locator('.task-entry').evaluate('el=>el.open=true')
+  page.locator('.custom-subject').evaluate('el=>el.open=true')
+  page.locator('#task-form [name=subject]').fill('Calibration sample')
+  page.locator('#task-form [name=estimated_minutes]').fill('35')
+  expect(page.locator('#estimate-tip')).to_contain_text('70 minutes')
+  page.locator('#estimate-tip button').click()
+  expect(page.locator('#task-form [name=estimated_minutes]')).to_have_value('70')
+  assert not errors,errors
   browser.close()
  assert not errors,errors
  print('Focus checks passed: native start, pause/reload, elapsed timer, no automatic completion, tab notes, safe text, modal keyboard, three viewport sizes.')

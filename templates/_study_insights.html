@@ -6,7 +6,7 @@
 {% else %}<p>Add your first task to see your progress here.</p>{% endif %}
 {% if settings.time_tracking_enabled %}
 <h2>Recorded work this week</h2><p>{{ insights.weekly_hours }} hours recorded / {{ insights.budget }} hour weekly study budget.</p>{% if insights.budget %}<progress max="100" value="{{ insights.weekly_pct }}" aria-label="Recorded work as a share of weekly study budget">{{ insights.weekly_pct }}%</progress>{% endif %}
-<p>Counts manually recorded minutes on tasks completed since {{ insights.week_start }}, in {{ settings.timezone_name }}. Work is assigned to its completion date; unrecorded work and timer sessions are not included.</p>
+<p>Counts manually recorded minutes on tasks completed since {{ insights.week_start }}, in {{ settings.timezone_name }}. Work is assigned to its completion date; timer minutes count only after you review and save them.</p>
 <details><summary>Estimated vs. recorded minutes by course</summary><p>Both bars use the same scale and the same completed tasks with recorded minutes. Solid: estimated; striped: recorded.</p>
 {% for row in insights.courses if row.measured %}<div class="insight-row"><strong>{{ row.name }} ({{ row.measured }} tasks)</strong><div class="insight-bars" aria-hidden="true"><i style="width:{{ row.estimated_width }}%"></i><i class="recorded" style="width:{{ row.actual_width }}%"></i></div><span>{{ row.estimated }} estimated / {{ row.actual }} recorded min</span></div>{% else %}<p>Record minutes when completing a task to compare your estimates.</p>{% endfor %}</details>
 {% endif %}</details>

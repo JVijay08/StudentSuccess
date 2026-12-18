@@ -9,28 +9,78 @@
   let state=null, notes=[], previousFocus=null, previousPark=null;
   function read(k){try{return JSON.parse(sessionStorage.getItem(k));}catch{return null;}}
   function save(k,v){try{sessionStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}}
+  const review = document.getElementById('focus-review');
+  const picker = document.getElementById('focus-picker');
+  const candidates = [...(document.getElementById('focus-candidates')?.content.children || [])];
+  const candidate = id => candidates.find(item => item.dataset.id === String(id));
+  if (picker) {
+    picker.hidden = false;
+    const form = picker.querySelector('form');
+    const levels = ['low', 'medium', 'high'];
+    function suggest() {
+      const minutes = Number(form.elements.focus_minutes.value);
+      const allowed = levels.indexOf(form.elements.energy.value);
+      const matches = candidates.filter(item => levels.indexOf(item.dataset.level) <= allowed);
+      const fit = matches.find(item => Number(item.dataset.minutes) <= minutes);
+      const choice = fit || matches[0];
+      form.querySelector('button').disabled = !choice;
+      form.querySelector('[role=status]').textContent = choice ?
+        (fit ? 'Fits your time ? ' : 'Try a partial session ? ') + choice.textContent :
+        'No task matches that energy level. Try a higher level or take a break.';
+      if (choice) form.action = choice.dataset.start;
+    }
+    form.addEventListener('change', suggest);
+    suggest();
+  }
   const saved=read(key);
-  if(saved && typeof saved.title==='string' && Number.isFinite(saved.end) && Number.isFinite(saved.remaining) && saved.remaining>=0 && saved.remaining<=600000 && Date.now()-saved.end<86400000)state=saved;
+  if(saved && typeof saved.title==='string' && Number.isFinite(saved.end) && Number.isFinite(saved.remaining) && saved.remaining>=0 && saved.remaining<=3600000 && candidate(saved.id) && Date.now()-saved.end<86400000)state=saved;
   const stored=read(notesKey);if(Array.isArray(stored))notes=stored.filter(n=>typeof n==='string'&&n.length<=300).slice(0,20);
   function remaining(){return state ? (state.paused?state.remaining:Math.max(0,state.end-Date.now())):0;}
   function render(){
     resume.hidden=!state;if(!state)return;
     document.getElementById('focus-heading').textContent=state.title;
+    const target = candidate(state.id);
+    review.hidden = !target?.dataset.complete;
+    if (!review.hidden) review.querySelector('form').action = target.dataset.complete;
+    document.getElementById('focus-length').textContent = (state.minutes || 5) + ' minute session';
     const left=Math.ceil(remaining()/1000);
     document.getElementById('focus-time').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
     document.getElementById('focus-more').textContent=left===0?'Start 5 more minutes':'Restart 5 minutes';
     pause.disabled=left===0;pause.textContent=state.paused?'Resume':'Pause';
-    const message=left===0?'Five minutes done. Stop here or choose another five.':state.paused?'Paused. Resume when you are ready.':'One small start is enough.';
+    const message=left===0?(state.minutes > 5 ? 'Session complete. Take a break or continue.' : 'Five minutes done. Stop here or choose another five.'):state.paused?'Paused. Resume when you are ready.':'One small start is enough.';
     if(status.textContent!==message)status.textContent=message;
   }
   function open(){previousFocus=document.activeElement;render();if(!focus.open)focus.showModal();}
-  function start(title,id){state={title,id,end:Date.now()+300000,remaining:300000,paused:false};save(key,state);open();}
+  function start(title,id,minutes=5){
+    review.open = false;
+    const duration = minutes * 60000;
+    state={title,id,minutes,end:Date.now()+duration,remaining:duration,paused:false};
+    save(key,state);open();
+  }
+  document.querySelectorAll('#focus-picker form, .start-next-task').forEach(form => {
+    form.addEventListener('submit', event => {
+      if (state && (form.closest('#focus-picker') || event.submitter?.hasAttribute('data-five-start')) &&
+          !confirm('Replace your current timer? Unsaved focus minutes will be lost.')) event.preventDefault();
+    });
+  });
+  review.addEventListener('toggle', () => {
+    if (!review.open || !state || review.hidden) return;
+    if (!state.paused && remaining() > 0) pause.click();
+    const elapsed = (state.previous || 0) + (state.minutes || 5) * 60000 - remaining();
+    review.querySelector('input[type=number]').value = Math.round(elapsed / 60000) || '';
+  });
+  review.querySelector('form').addEventListener('submit', () => {
+    try {sessionStorage.removeItem(key);} catch (_) {}
+  });
   document.querySelectorAll('[data-focus-open]').forEach(b=>b.addEventListener('click',()=>{if(state){open();return;}start(b.dataset.taskTitle,b.dataset.taskId);}));
   resume.addEventListener('click',open);
   document.querySelector('[data-focus-close]').addEventListener('click',()=>focus.close());
   focus.addEventListener('close',()=>{render();previousFocus?.focus();});
-  pause.addEventListener('click',()=>{state.remaining=remaining();state.paused=!state.paused;if(!state.paused)state.end=Date.now()+state.remaining;save(key,state);render();});
-  document.getElementById('focus-more').addEventListener('click',()=>{if(!state)return;state.end=Date.now()+300000;state.remaining=300000;state.paused=false;save(key,state);render();});
+  pause.addEventListener('click',()=>{if(state.paused)review.open=false;state.remaining=remaining();state.paused=!state.paused;if(!state.paused)state.end=Date.now()+state.remaining;save(key,state);render();});
+  document.getElementById('focus-more').addEventListener('click',()=>{if(!state)return;
+    review.open=false;
+    state.previous=(state.previous || 0)+(state.minutes || 5)*60000-remaining();
+    state.minutes=5;state.end=Date.now()+300000;state.remaining=300000;state.paused=false;save(key,state);render();});
   document.getElementById('focus-end').addEventListener('click',()=>{state=null;try{sessionStorage.removeItem(key);}catch{}focus.close();render();});
   function draftThought(text){
     if(!text.trim()){input.focus();return;}
@@ -50,5 +100,5 @@
   document.getElementById('park-clear').addEventListener('click',()=>{notes=[];save(notesKey,notes);renderNotes();document.getElementById('park-status').textContent='Thoughts cleared.';input.focus();});
   setInterval(render,1000);document.addEventListener('visibilitychange',render);render();
   const initial=JSON.parse(document.getElementById('focus-initial').textContent);
-  if(initial && typeof initial.title==='string')start(initial.title,String(initial.task_id));
+  if(initial && typeof initial.title==='string')start(initial.title,String(initial.task_id),initial.minutes);
 })();

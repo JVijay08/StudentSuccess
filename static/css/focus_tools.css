@@ -5,3 +5,17 @@
 .focus-controls,.focus-utilities{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.focus-utilities{margin-top:20px;font-size:.9rem}.focus-help{font-size:.85rem;color:var(--muted);line-height:1.5}
 #park-form{display:grid;gap:12px}#park-form button{justify-self:start}#park-list{padding:0;list-style:none}#park-list li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}#park-list span{overflow-wrap:anywhere;min-width:0}#park-list button{flex-shrink:0}
 @media(max-width:560px){#focus-dialog,#park-dialog{padding:18px}.focus-dialog-top{align-items:start;flex-wrap:wrap}.focus-controls button{flex:1 1 auto}}
+
+#focus-picker label,#focus-review label{display:grid;gap:6px;max-width:100%;font-weight:600}
+#focus-picker select,#focus-review input[type=number]{min-width:0;max-width:100%;padding:10px;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit}
+#focus-picker [role=status]{padding:16px;border-left:4px solid var(--blue);background:var(--paper);overflow-wrap:anywhere}
+body #focus-dialog{width:min(820px,calc(100vw - 24px));text-align:center;border-radius:22px;padding:clamp(18px,4vw,48px);background:radial-gradient(ellipse at top left,#78baa428,transparent 60%),var(--white)}
+#focus-dialog::backdrop{background:radial-gradient(ellipse at top,#395d68ef,#101e32fa);backdrop-filter:blur(12px)}
+#focus-dialog .focus-controls{justify-content:center}
+#focus-dialog #focus-time{font-size:clamp(3.5rem,12vw,7rem);letter-spacing:-.045em;line-height:1.1}
+#focus-review{border-top:1px solid var(--line);padding-top:16px}
+#focus-review form{max-width:380px;margin:16px auto 0}
+#focus-review summary{cursor:pointer;font-weight:650}
+#park-list li{flex-wrap:wrap}
+#park-list span{flex:1 1 180px}
+@media(max-width:480px){#focus-dialog .focus-controls button{width:100%}}
