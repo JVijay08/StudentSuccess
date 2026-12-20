@@ -13,8 +13,9 @@
 </ul>
 {% endmacro %}
 <section class="panel daily-tasks" aria-labelledby="daily-heading">
-  <h2 id="daily-heading">Today's tasks <span class="count-badge">{{ today_rows|length }}</span></h2>
-  <p>Due or planned today in {{ settings.timezone_name }}. Passed deadlines appear under Overdue.</p>
-  {% if today_rows %}{{ daily_list(today_rows) }}{% else %}<div class="daily-empty"><strong>A little breathing room.</strong><p>No tasks due or planned today. Check upcoming work or add an assignment when you are ready.</p><a href="{{ nav_url('tasks.tasks', _anchor='task-form') }}">Add an assignment</a></div>{% endif %}
+  <h2 id="daily-heading">Today's tasks</h2>
+  <details><summary>How this list works</summary>Due or planned today in {{ settings.timezone_name }}. Passed deadlines appear under Overdue.</details>
+  {% if today_rows %}{{ daily_list(today_rows) }}{% endif %}
   {% if overdue_rows %}<h3>Overdue <span class="count-badge">{{ overdue_rows|length }}</span></h3>{{ daily_list(overdue_rows) }}{% endif %}
+  {% if missed_starts %}<h3>Missed planned starts</h3>{{ daily_list(missed_starts) }}{% endif %}
 </section>

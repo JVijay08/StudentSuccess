@@ -174,7 +174,7 @@ def test_calendar_preview_dedup_and_export(app, authed_client):
 def test_onboarding_and_mobile_entry(authed_client):
     complete_profile(authed_client)
     body = authed_client.get("/dashboard").get_data(as_text=True)
-    assert 'id="orientation-dismiss"' in body and 'id="orientation-reopen"' in body
+    assert 'id="planner-orientation"' not in body and 'Interactive tutorial' in body
     public = authed_client.application.test_client().get("/").get_data(as_text=True)
     for label in ("Start tutorial", "Create an account", "Sign in"):
         assert label in public

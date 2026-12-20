@@ -24,7 +24,7 @@
         {% if nav_back_label() != 'Back to four-year plan' %}<a class="button" href="{{ nav_url('courses.course_plan') }}">My Four-Year Plan</a>{% endif %}
       </div>
     </header>
-    {% for item in course_capacity if item.hours > item.budget %}<p class="feature-note">{% if item.year %}Grade {{ item.year }}: {% endif %}{{ item.term }} has {{ item.hours|round(1) }} college study hours/week, above your {{ item.budget|round(1) }} hour budget. <a href="#college-entry">Review course hours</a></p>{% endfor %}<details class="catalog-guidance"><summary>About course estimates and credit</summary><p>U.S. high-school planning with optional college courses. Academic depth describes content level; time commitment is a planning estimate. Check course availability, prerequisites, and dual-enrollment credit with your school and college.</p></details>
+    <details class="catalog-guidance"><summary>About course estimates and credit</summary><p>U.S. high-school planning with optional college courses. Academic depth describes content level; time commitment is a planning estimate. Check course availability, prerequisites, and dual-enrollment credit with your school and college.</p></details>
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         <div class="flash" role="status">
@@ -40,10 +40,6 @@
           <label class="catalog-search">Search courses
             <input type="search" name="q" maxlength="120" data-nonpersonal-input value="{{ filters.get('q', '') }}" placeholder="e.g. calculus, engineering" aria-label="Search courses by name or subject">
           </label>
-          <label>Show courses<select name="course_source">{% for key,label in [('all','High school + college'),('high_school','High school'),('dual','College / dual enrollment')] %}<option value="{{ key }}" {% if course_source==key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
-          <label>Browse catalog
-            <select name="scope" id="catalog-scope"><optgroup label="General and program references">{% for key, catalog in catalogs.items() if not catalog.state %}<option value="{{ key }}" {% if catalog_id==key %}selected{% endif %}>{{ catalog.label }}</option>{% endfor %}</optgroup><optgroup label="State and local references">{% for key, catalog in catalogs.items() if catalog.state %}<option value="{{ key }}" {% if catalog_id==key %}selected{% endif %}>{{ catalog.label }}</option>{% endfor %}</optgroup></select>
-          </label>
           <label>Grade year
             <select name="grade">
               <option value="">Any year</option>
@@ -54,10 +50,15 @@
           <label>Subject
             <select name="subject"><option value="">All subjects</option>{% for option in options.subjects %}<option value="{{ option }}" {% if filters.get('subject') == option %}selected{% endif %}>{{ option }}</option>{% endfor %}</select>
           </label>
+          <details class="extra-filters" {% if course_source!='all' or catalog_id!='national' or filters.get('course_type') or filters.get('career') or filters.get('workload') or filters.get('rigor') %}open{% endif %}><summary>More filters</summary>
+          <label>Show courses<select name="course_source">{% for key,label in [('all','High school + college'),('high_school','High school'),('dual','College / dual enrollment')] %}<option value="{{ key }}" {% if course_source==key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+          <label>Browse catalog
+            <select name="scope" id="catalog-scope"><optgroup label="General and program references">{% for key, catalog in catalogs.items() if not catalog.state %}<option value="{{ key }}" {% if catalog_id==key %}selected{% endif %}>{{ catalog.label }}</option>{% endfor %}</optgroup><optgroup label="State and local references">{% for key, catalog in catalogs.items() if catalog.state %}<option value="{{ key }}" {% if catalog_id==key %}selected{% endif %}>{{ catalog.label }}</option>{% endfor %}</optgroup></select>
+          </label>
           <label>Course type
             <select name="course_type"><option value="">All types</option>{% for option in options.course_types %}<option value="{{ option }}" {% if filters.get('course_type') == option %}selected{% endif %}>{{ option }}</option>{% endfor %}</select>
           </label>
-          <details class="extra-filters"><summary>More filters</summary><label>Academic depth (course level)
+<label>Academic depth (course level)
             <select name="rigor"><option value="">Any academic depth</option>{% for option in options.rigor_levels %}<option value="{{ option }}" {% if filters.get('rigor') == option %}selected{% endif %}>{{ option }}</option>{% endfor %}</select>
           </label>
           <label>Time commitment
@@ -77,15 +78,15 @@
         {% if state_code and catalog_id == 'national' %}<div class="catalog-note state-note">No verified local catalog is loaded for this state yet. Showing the national reference catalog instead.</div>{% endif %}
         </details>
         {% include '_course_budget.html' %}
-        <details class="panel integrated-college-entry" id="college-entry" {% if errors or editing or college_query or college_state or course_source=='dual' %}open{% endif %}><summary>{{ 'Edit college course' if editing else 'Add a college course for dual enrollment' }}</summary><p>Choose a college, then enter a course from its catalog. We have institution listings, not a verified catalog of every college course.</p>{% if errors %}<div class="errors" role="alert">{% for error in errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}{% include '_college_finder.html' %}{% include '_college_course_form.html' %}</details>
-        {% include '_course_pagination.html' %}<div class="results-heading"><div><span class="section-kicker">{{ total_courses + dual_courses|length }} MATCHES</span><h2>Courses to consider</h2></div>{% if courses %}<span class="micro-note">Showing {{ (page - 1) * page_size + 1 }}&ndash;{{ [page * page_size, total_courses]|min }} of {{ total_courses }} &middot; compare up to three</span>{% endif %}</div>
+        <a href="#college-entry" class="text-link">{{ "Edit college course" if editing else "+ Add a dual-enrollment course" }}</a>
+        {% include '_course_pagination.html' %}<div class="results-heading"><div><span class="section-kicker">{{ total_courses }} catalog matches{% if dual_courses %} &middot; {{ dual_courses|length }} saved college courses{% endif %}</span><h2>Courses to consider</h2></div>{% if courses %}<span class="micro-note">Showing {{ (page - 1) * page_size + 1 }}&ndash;{{ [page * page_size, total_courses]|min }} of {{ total_courses }} catalog matches &middot; compare up to three</span>{% endif %}</div>
         {% if courses %}<details class="compare-invitation"><summary>Compare courses before planning</summary><p>Select two or three courses to compare workload, prerequisites, and pathways.</p><div class="example-pairs">{% for pair in comparison_examples %}<a href="{{ nav_url('courses.course_compare', catalog=catalog_id, id=[pair[0].course_id, pair[1].course_id]) }}">{{ pair[0].course_name }} <span>vs.</span> {{ pair[1].course_name }} <span aria-hidden="true">&#8599;</span></a>{% else %}<p>Select courses below to explore their differences.</p>{% endfor %}</div></details>{% endif %}
         <form id="compare-form" method="get" action="{{ url_for('courses.course_compare') }}"><input type="hidden" name="nav" value="{{ navigation_child_token }}"><input type="hidden" name="catalog" value="{{ catalog_id }}"></form>
-          <div class="course-grid catalog-results">{% include '_dual_course_cards.html' %}
+          <div class="course-grid catalog-results">
             {% for course in courses %}
               {% set course_is_planned = course.alternate_ids|select('in', planned_ids)|list %}
               <article class="course-card" id="course-{{ course.course_id }}" data-paper-key="course-{{ catalog_id }}-{{ course.course_id }}" data-paper-course="{{ catalog_id }}-{{ course.course_id }}">{% set navigation_anchor = 'course-' ~ course.course_id %}
-                <div class="course-card-top"><span class="tag">{{ course.course_type }}</span><label class="compare-check"><input form="compare-form" type="checkbox" name="id" value="{{ course.course_id }}" {% if course.course_id in request.args.getlist('selected') %}checked{% endif %} data-course-name="{{ course.display_name }}" aria-label="Compare {{ course.display_name }}"> Compare</label></div>
+                <div class="course-card-top"><span class="tag">{{ course.course_type }} &middot; {{ course.workload_level }} workload</span><label class="compare-check"><input form="compare-form" type="checkbox" name="id" value="{{ course.course_id }}" {% if course.course_id in request.args.getlist('selected') %}checked{% endif %} data-course-name="{{ course.display_name }}" aria-label="Compare {{ course.display_name }}"> Compare</label></div>
                 <h3><a href="{{ nav_url('courses.course_detail', course_id=course.course_id, catalog=catalog_id) }}">{{ course.display_name }}</a></h3>
                 <p class="course-meta">{{ course.subject }} &middot; grades {{ course.grade_levels|join(', ') }}</p>
                 {% set prep = preparation[course.course_id] %}{% if prep.has_prerequisites %}<details class="course-preparation"><summary>{{ 'Check preparation' if prep.missing else 'Prerequisites recorded' }}</summary>{% if prep.missing %}<p>Not recorded as completed: {{ prep.missing|join(', ') }}. Catalog requirements can include alternatives or placement; confirm with your school.</p>{% else %}<p>Your completed course entries match the catalog prerequisite names. Confirm school-specific placement and credit rules.</p>{% endif %}</details>{% endif %}
@@ -100,11 +101,13 @@
                 <div class="quick-add" hidden><form method="post" action="{{ url_for('courses.add_to_plan', course_id=course.course_id) }}">{% include '_csrf_field.html' %}{% include '_navigation_fields.html' %}<input type="hidden" name="catalog" value="{{ catalog_id }}"><label>Grade year<select name="school_year">{% for grade in [9,10,11,12] %}<option value="{{ grade }}" {% if grade == profile.grade %}selected{% endif %}>{{ grade }}th</option>{% endfor %}</select></label><button type="submit" class="small-button">Add course</button><button type="button" class="small-button" onclick="this.closest('.quick-add').hidden = true; this.closest('.course-card').querySelector('[data-course-id]').hidden = false; this.closest('.course-card').querySelector('[data-course-id]').focus();">Cancel</button></form></div>
               </article>
             {% else %}
-              {% if not dual_courses %}<div class="empty-state"><h3>{{ "No college courses added yet." if course_source=="dual" and not dual_courses else "No high-school courses match those filters." }}</h3><p>{{ "Use the form above to add a course you are considering." if course_source=="dual" else "Try widening the grade, subject, or workload selection." }}</p></div>{% endif %}
+              {% if not dual_courses %}<div class="empty-state"><h3>{{ "No college courses added yet." if course_source=="dual" and not dual_courses else "No high-school courses match those filters." }}</h3><p>{{ "Use the form below to add a course you are considering." if course_source=="dual" else "Try widening the grade, subject, or workload selection." }}</p></div>{% endif %}
             {% endfor %}
           </div>
           {% include '_course_pagination.html' %}
+          {% if dual_courses %}<h2>Saved college courses</h2><p>Check eligibility and credit with your school and college.</p><div class="course-grid catalog-results">{% include '_dual_course_cards.html' %}</div>{% endif %}
           {% if courses %}<div class="compare-tray"><div><strong id="compare-count" role="status" aria-live="polite">Choose two or three courses to compare</strong><div id="compare-selection"></div></div><button class="compare-button" form="compare-form" type="submit">Compare selected courses</button></div>{% endif %}
+        <details class="panel integrated-college-entry" id="college-entry" {% if errors or editing or college_query or college_state %}open{% endif %}><summary>{{ 'Edit college course' if editing else 'Add a college course for dual enrollment' }}</summary><p>Choose a college, then enter a course from its catalog. We have institution listings, not a verified catalog of every college course.</p>{% if errors %}<div class="errors" role="alert">{% for error in errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}{% include '_college_finder.html' %}{% include '_college_course_form.html' %}</details>
       </section>
     </section>
   </main><script src="{{ url_for('static',filename='js/college_courses.js') }}" defer></script>

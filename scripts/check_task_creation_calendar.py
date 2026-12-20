@@ -27,7 +27,7 @@ try:
         page.locator('.task-entry>summary').click()
         form=page.locator('#task-form')
         expect(form.locator('input[list]')).to_have_count(0)
-        form.locator('[name=saved_course]').select_option(index=1)
+        form.locator('[name=subject]').fill(form.locator('#course-choices option').first.get_attribute('value'))
         expect(form.locator('[name=subject]')).to_be_hidden()
         form.locator('[name=title]').fill('Practice daily reading')
         form.locator('[name=due_at]').fill('2026-10-04')

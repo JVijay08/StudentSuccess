@@ -74,7 +74,7 @@ def test_start_history_limited_to_ten_newest_first(app, authed_client):
             )
         db.session.commit()
 
-    response = authed_client.get("/dashboard")
+    response = authed_client.get("/dashboard?view=insights")
     assert response.status_code == 200
     body = response.data.decode()
 
@@ -112,7 +112,7 @@ def test_start_history_group_label_and_delay_display(app, authed_client):
         )
         db.session.commit()
 
-    response = authed_client.get("/dashboard")
+    response = authed_client.get("/dashboard?view=insights")
     body = response.data.decode()
 
     assert "Late math essay" in body
@@ -126,7 +126,7 @@ def test_start_history_empty_state(app, authed_client):
     with app.app_context():
         add_profile(authed_client.user_id)
 
-    response = authed_client.get("/dashboard")
+    response = authed_client.get("/dashboard?view=insights")
     assert response.status_code == 200
     assert b"RECENT START HISTORY" not in response.data
 
@@ -183,11 +183,10 @@ def test_dashboard_shows_overdue_to_start_task(app, authed_client):
     assert response.status_code == 200
     body = response.data.decode()
 
-    assert "OVERDUE TO START" in body
     assert "Overdue lab report" in body
-    assert "(Chemistry)" in body
-    assert "planned" in body and "ago" in body
-    assert "Start now" in body
+    assert "Chemistry" in body
+    assert "Planned start" in body
+    assert "Start this task" in body
     assert "Choose a time" in body
 
 
@@ -197,7 +196,8 @@ def test_dashboard_overdue_empty_state(app, authed_client):
 
     response = authed_client.get("/dashboard")
     assert response.status_code == 200
-    assert b"Nothing overdue to start." in response.data
+    assert b"Nothing overdue to start." not in response.data
+    assert response.data.count(b"+ Add a task") == 1
 
 
 def test_today_dashboard_prioritizes_work_and_compacts_progress(app, authed_client):
@@ -225,18 +225,18 @@ def test_today_dashboard_prioritizes_work_and_compacts_progress(app, authed_clie
 
     assert "Your next task" in body
     assert "Recommended lab" in body
-    assert 'class="dashboard-up-next"' in body
-    assert "Upcoming essay" in body
-    assert 'aria-label="Progress and workload"' in body
-    assert "Active tasks" in body
-    assert "Planned courses" in body
-    assert "COMPLETION RATE" not in body
-    assert body.index('class="view-tabs dashboard-views"') < body.index('class="focus-card')
+    assert 'dashboard-views' not in body
+    assert 'view=insights' in body
+    assert 'Timing and work history' not in body
+    assert 'Weekly study time' not in body
+    assert 'Progress charts' not in body
+    assert body.count('+ Add a task') == 1
 
     full_response = authed_client.get("/dashboard?view=full")
     assert full_response.status_code == 200
     full_body = full_response.data.decode()
-    assert "Planning overview" in full_body
+    assert "Progress charts" in full_body
+    assert "Timing and work history" in full_body
     assert 'class="dashboard-up-next"' not in full_body
 
 
@@ -262,7 +262,7 @@ def test_dashboard_connects_current_course_load_to_task_planning(
             )
         db.session.commit()
 
-    response = authed_client.get("/dashboard")
+    response = authed_client.get("/dashboard?view=insights")
     body = response.data.decode()
 
     assert response.status_code == 200
@@ -401,7 +401,7 @@ def test_dashboard_estimate_accuracy_card_qualifying_history(app, authed_client)
         )
         db.session.commit()
 
-    response = authed_client.get("/dashboard")
+    response = authed_client.get("/dashboard?view=insights")
     assert response.status_code == 200
     body = response.data.decode()
 
@@ -471,7 +471,7 @@ def test_dashboard_estimate_accuracy_scoped_to_current_user(app, authed_client):
         )
         db.session.commit()
 
-    response = authed_client.get("/dashboard")
+    response = authed_client.get("/dashboard?view=insights")
     body = response.data.decode()
 
     assert "Mine chem A" in body
@@ -495,7 +495,7 @@ def test_dashboard_estimate_accuracy_insufficient_history(app, authed_client):
         )
         db.session.commit()
 
-    response = authed_client.get("/dashboard")
+    response = authed_client.get("/dashboard?view=insights")
     assert response.status_code == 200
     body = response.data.decode()
 

@@ -15,7 +15,7 @@
 <fieldset><legend>2. How you like to work</legend><div class="setup-fields">
 <label>Usual task estimate<select name="default_task_minutes">{% for minutes in [15,25,30,45,60,90,120] %}<option value="{{ minutes }}" {% if values.default_task_minutes|string==minutes|string %}selected{% endif %}>{{ minutes }} minutes</option>{% endfor %}</select><small>A starting value. Every task can have a different estimate.</small></label>
 <label>Work-block length<select name="work_session_minutes">{% for minutes in [15,20,25,30,45,50,60] %}<option value="{{ minutes }}" {% if values.work_session_minutes|string==minutes|string %}selected{% endif %}>{{ minutes }} minutes</option>{% endfor %}</select><small>Used when you break a large task into smaller sessions.</small></label>
-<label>Home screen<select name="dashboard_mode"><option value="focus" {% if values.dashboard_mode=='focus' %}selected{% endif %}>Focus: one recommended task</option><option value="standard" {% if values.dashboard_mode=='standard' %}selected{% endif %}>Overview: tasks and progress</option></select></label>
+<label>Home screen<select name="dashboard_mode"><option value="focus" {% if values.dashboard_mode=='focus' %}selected{% endif %}>Focus: one recommended task</option><option value="standard" {% if values.dashboard_mode=='standard' %}selected{% endif %}>Today with optional extra recommendations</option></select></label>
 {{ reminder_toggle(values.reminders_enabled, 'setup-reminder-help', 'Applies when you finish setup.' if first_setup else 'Save planning preferences to apply your choice.') }}
 </div></fieldset>
 <fieldset><legend>3. Make it comfortable</legend><div class="setup-fields">

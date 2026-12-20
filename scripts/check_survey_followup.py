@@ -49,7 +49,7 @@ try:
             page.set_viewport_size({'width': width, 'height': 960})
             assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), width
         page.goto(base + '/settings')
-        page.get_by_text('Task planning', exact=True).click()
+        page.locator('[aria-label="Settings sections"]').get_by_role('button', name='Tasks', exact=True).click()
         page.locator('[name=time_tracking_enabled]').select_option('no')
         page.get_by_role('button', name='Save all settings', exact=True).click()
         page.goto(base + '/dashboard?view=today')

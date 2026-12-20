@@ -40,9 +40,10 @@ def test_one_click_demo_creates_isolated_populated_workspace(app):
 
     assert response.status_code == 200
     assert b"Demo workspace" in response.data
-    assert b"Start with one assignment" in response.data
+    assert b"<h1>Today</h1>" in response.data
     assert b"Finish algebra problem set" in response.data
-    assert b"Moderate estimate" in response.data
+    assert b"Moderate estimate" not in response.data
+    assert b"Moderate estimate" in client.get("/dashboard?view=insights").data
     with app.app_context():
         assert User.query.filter(User.username.startswith("demo-")).count() == 1
         assert Task.query.count() == 7

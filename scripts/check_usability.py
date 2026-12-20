@@ -26,8 +26,10 @@ try:
         expect(page.locator('#sample-priority-reason')).to_contain_text('overdue')
         start_demo(page.context.request, base)
         page.goto(base + '/dashboard')
-        page.locator('.study-insights > summary').click()
+        expect(page.locator('.study-insights, .timing-panel, .dashboard-views')).to_have_count(0)
+        page.get_by_role('link', name='Insights', exact=True).click()
         expect(page.locator('.completion-donut')).to_be_visible()
+        page.goto(base + '/dashboard')
         page.locator('[data-park-open]').first.click()
         page.locator('#park-text').fill('Draft from a parked thought')
         with app.app_context():

@@ -11,7 +11,6 @@ from services import (
     burn_rate_service,
     course_service,
     delay_service,
-    nudge_service,
     suggestion_service,
 )
 from services.auth_service import login_required
@@ -65,14 +64,6 @@ def _build_course_load_summary(profile):
             courses.append(course)
 
     return course_service.summarize_course_load(courses)
-
-
-def _build_success_rate(tasks):
-    """Count all assignments and steps already loaded for this dashboard."""
-    total = len(tasks)
-    completed = sum(task.status == "completed" for task in tasks)
-    percent = round(completed / total * 100, 1) if total else None
-    return {"completed": completed, "total": total, "percent": percent}
 
 
 @main_bp.get("/")
@@ -169,57 +160,31 @@ def dashboard():
     settings = get_or_create_settings(g.current_user)
     all_tasks = []
     focus_view = request.args.get("view") == "today" or (request.args.get("view") != "full" and settings.dashboard_mode == "focus")
-    active_task_count = 0
+    show_insights = request.args.get("view") in {"insights", "full"}
     prioritized_tasks = []
-    success_rate = {"completed": 0, "total": 0, "percent": None}
     start_history = []
-    overdue_tasks = []
     estimate_accuracy = {"groups": [], "overall": None}
     course_load = None
     from services.college_planning import term_summary
-    college_summary = term_summary(g.current_user) if settings.academic_context == 'college' else None
+    college_summary = term_summary(g.current_user) if show_insights and settings.academic_context == 'college' else None
     reminder_tasks = []
+    missed_starts = []
 
     if profile is not None:
-        course_load = _build_course_load_summary(profile) if settings.academic_context != "college" else None
+        course_load = _build_course_load_summary(profile) if show_insights and settings.academic_context != "college" else None
         all_tasks = Task.query.options(selectinload(Task.children)).filter_by(
             student_profile_id=profile.id
         ).all()
-        active_task_count = sum(
-            1 for task in all_tasks if task.status != "completed" and not task.children
-        )
         prioritized_tasks = suggestion_service.get_suggested_tasks(all_tasks, use_history=settings.time_tracking_enabled)
         explain_recommendations(prioritized_tasks, all_tasks if settings.time_tracking_enabled else [])
         for row in prioritized_tasks:
             row["due_at_display"] = _format_local(
                 row["task"].due_at, settings, include_time=True
             )
-        success_rate = _build_success_rate(all_tasks)
-        start_history = _build_start_history(profile, settings) if settings.time_tracking_enabled else []
+        start_history = _build_start_history(profile, settings) if show_insights and settings.time_tracking_enabled else []
         estimate_accuracy = {
-            "groups": burn_rate_service.group_burn_rates(all_tasks) if settings.time_tracking_enabled else [],
-            "overall": burn_rate_service.overall_burn_rate(all_tasks) if settings.time_tracking_enabled else None,
+            "overall": burn_rate_service.overall_burn_rate(all_tasks) if show_insights and settings.time_tracking_enabled else None,
         }
-
-        for row in nudge_service.overdue_to_start(all_tasks):
-            task = row["task"]
-            if task.children:
-                continue
-            overdue_tasks.append(
-                {
-                    "task_id": task.id,
-                    "title": task.title,
-                    "group_label": task.subject
-                    or task.task_type
-                    or "ungrouped",
-                    "due_at_display": _format_local(
-                        task.due_at, settings, include_time=True
-                    ),
-                    "overdue_display": nudge_service.format_overdue_amount(
-                        row["overdue_amount"]
-                    ),
-                }
-            )
 
         if settings.reminders_enabled:
             now = datetime.now(timezone.utc)
@@ -252,23 +217,27 @@ def dashboard():
     tomorrow_rows = [row for row in prioritized_tasks if any(
         value and _as_utc(value).astimezone(planner_zone).date() == tomorrow
         for value in (row['task'].due_at, row['task'].planned_start_at))]
+    if not show_insights and 'overdue' not in settings.hidden_cards:
+        listed = {row['task'].id for row in today_rows + overdue_rows}
+        now = datetime.now(timezone.utc)
+        missed_starts = [row for row in prioritized_tasks
+                         if row['task'].id not in listed and row['task'].status == 'not_started'
+                         and row['task'].planned_start_at and _as_utc(row['task'].planned_start_at) < now]
     insights = study_insights(all_tasks, settings, profile.study_hours_per_week if profile else 0)
     return render_template(
         "dashboard.html",
-        today_rows=today_rows,
+        today_rows=today_rows, missed_starts=missed_starts,
         tomorrow_rows=tomorrow_rows, insights=insights,
         overdue_rows=overdue_rows,
         profile=profile,
-        active_task_count=active_task_count,
+        show_insights=show_insights,
         prioritized_tasks=prioritized_tasks,
-        success_rate=success_rate,
         start_history=start_history,
-        overdue_tasks=overdue_tasks,
         estimate_accuracy=estimate_accuracy,
         course_load=course_load,
         college_summary=college_summary,
         reminder_tasks=reminder_tasks,
         settings=settings,
-        timing=timing_summary(all_tasks if settings.time_tracking_enabled else []),
+        timing=timing_summary(all_tasks) if show_insights and settings.time_tracking_enabled else None,
         focus_view=focus_view,
     )

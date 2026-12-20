@@ -23,7 +23,7 @@ class UserSettings(db.Model):
     hidden_dashboard_cards = db.Column(db.String(200), nullable=False, default="")
     card_density = db.Column(db.String(20), nullable=False, default="comfortable")
     time_tracking_enabled = db.Column(db.Boolean, nullable=False, default=True)
-    default_task_minutes = db.Column(db.Integer, nullable=False, default=60)
+    default_task_minutes = db.Column(db.Integer, nullable=False, default=25)
     work_session_minutes = db.Column(db.Integer, nullable=False, default=25)
     start_buffer_days = db.Column(db.Integer, nullable=False, default=2)
     suggest_breakdown = db.Column(db.Boolean, nullable=False, default=True)

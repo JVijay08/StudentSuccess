@@ -26,7 +26,6 @@
   course?.addEventListener('change', filter);
 })();
 
-(() => {const form=document.getElementById('task-form');const saved=form?.elements.saved_course;const custom=form?.elements.subject;if(!saved||!custom)return;const update=()=>{custom.disabled=Boolean(saved.value);custom.closest('label').hidden=Boolean(saved.value);};saved.addEventListener('change',update);update();})();
 
 (() => {
   const form=document.getElementById('task-form');
@@ -61,10 +60,10 @@
   if (!tip) return;
   const data = JSON.parse(document.getElementById('estimate-history').textContent);
   const form = document.getElementById('task-form');
-  const {estimated_minutes: minutes, subject, saved_course: course} = form.elements;
+  const {estimated_minutes: minutes, subject} = form.elements;
   let suggested;
   function refresh() {
-    const key = (course?.value || subject.value).trim().replace(/\s+/g, ' ').toLowerCase();
+    const key = (subject.value).trim().replace(/\s+/g, ' ').toLowerCase();
     const sample = Object.hasOwn(data, key) && data[key];
     tip.hidden = true;
     if (!sample || !minutes.value || !minutes.validity.valid) return;
@@ -73,7 +72,7 @@
     tip.querySelector('span').textContent = 'Across ' + sample.count + ' recent tasks in this subject, your median recorded time was ' + sample.ratio.toFixed(2) + '? the estimate. Budget ' + suggested + ' minutes?';
     tip.hidden = false;
   }
-  [minutes, subject, course].forEach(field => field?.addEventListener('input', refresh));
+  [minutes, subject].forEach(field => field?.addEventListener('input', refresh));
   tip.querySelector('button').addEventListener('click', () => {
     minutes.value = suggested;
     minutes.dispatchEvent(new Event('change', {bubbles:true}));

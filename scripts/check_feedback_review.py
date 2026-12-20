@@ -31,8 +31,8 @@ try:
             task_id = Task.query.first().id
         page.goto(base+'/tasks')
         page.locator('.task-entry>summary').click()
-        page.locator('[name=saved_course]').select_option('Dual biology')
-        expect(page.locator('#task-form [name=subject]')).to_be_hidden()
+        expect(page.locator('#course-choices option[value="Dual biology"]')).to_have_count(1)
+        page.locator('#task-form [name=subject]').fill('Dual biology')
         page.goto(base+'/courses?scope=ga')
         expect(page.locator('#catalog-scope')).to_have_value('ga')
         page.get_by_text('Filter courses',exact=True).click()

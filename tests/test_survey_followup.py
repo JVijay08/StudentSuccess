@@ -102,8 +102,8 @@ def test_dashboard_reason_is_visible_and_details_do_not_repeat(app, authed_clien
     html = authed_client.get('/dashboard?view=today').get_data(as_text=True)
     assert '<p class="recommendation-reason">' in html
     assert html.count('<li>assignment has not been started</li>') == 1
-    assert "Today's tasks" in html
-    assert 'No tasks due or planned today.' in html
+    assert "Today's tasks" not in html
+    assert 'No tasks due or planned today.' not in html
 
 
 def test_project_progress_does_not_depend_on_tracking(app, authed_client):

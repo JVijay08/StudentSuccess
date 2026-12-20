@@ -183,3 +183,15 @@ body .planned-course-detail>summary{padding:4px 0;font-weight:650;color:var(--in
 body .planned-course-detail small{display:block;margin:3px 0 5px;color:var(--muted);line-height:1.4}
 body .planned-course-detail .course-task-link{font-size:.76rem}
 @media(max-width:680px){body main.task-workspace .streamlined-task{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 48px 12px 0}body main.task-workspace .streamlined-task .actions{grid-column:1;grid-row:auto;justify-content:flex-start}body main.task-workspace .streamlined-task>.task-menu{right:0}}
+
+body .queue-tools form{display:flex;align-items:end;gap:8px;flex-wrap:wrap}
+body .queue-tools form label{display:grid;gap:4px;margin:0}
+body .archive-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+body .archive-row>div{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}
+body .archive-row>details>summary{cursor:pointer;padding:10px;min-width:44px;text-align:center}
+body .archive-row>details[open]{flex-basis:100%}
+body .planned-list li>div{min-width:0;width:100%;overflow-wrap:anywhere}
+body .planned-list .planned-course-detail form{margin-block:10px}
+body .planned-list .planned-course-detail button{width:auto;height:auto;max-width:100%}
+body .focus-utilities{margin:0 0 16px}
+body.course-browser .extra-filters label{margin-top:10px}

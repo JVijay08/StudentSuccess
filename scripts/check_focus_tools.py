@@ -84,7 +84,6 @@ try:
    db.session.commit()
   page.goto(base+'/tasks')
   page.locator('.task-entry').evaluate('el=>el.open=true')
-  page.locator('.custom-subject').evaluate('el=>el.open=true')
   page.locator('#task-form [name=subject]').fill('Calibration sample')
   page.locator('#task-form [name=estimated_minutes]').fill('35')
   expect(page.locator('#estimate-tip')).to_contain_text('70 minutes')

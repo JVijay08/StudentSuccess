@@ -11,7 +11,7 @@ def test_course_status_and_saved_picker(app, authed_client):
     complete_profile(authed_client)
     assert authed_client.post('/terms', data=course_data(status='in_progress')).status_code == 302
     page = authed_client.get('/tasks').get_data(as_text=True)
-    assert 'name="saved_course"' in page
+    assert 'name="subject" list="course-choices"' in page
     assert '<option value="Introduction to Biology"' in page
     authed_client.post('/tasks', data=dict(title='Lab', saved_course='Introduction to Biology', subject='Old draft', due_at='2027-12-10', estimated_minutes='60', break_minutes='30', nonpersonal_confirmed='yes'))
     with app.app_context():
