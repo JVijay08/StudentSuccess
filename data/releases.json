@@ -7,7 +7,7 @@
     "highlights": [
       "Course cards and visible filters are restored; duplicate workload warnings are removed.",
       "Switch between General, Appearance, Tasks, and Account settings without losing unsaved changes.",
-      "Search FAQs, switch timing charts, and follow calendar-app setup guidance.",
+      "Find answers in Help, compare your timing charts, or connect your calendar.",
       "Read policies with section navigation, inspect browser storage, and prepare an export before deletion."
     ]
   },
@@ -72,7 +72,7 @@
     "category": "Bug fixes",
     "summary": "Restored the entries missing between September 19 and the latest release.",
     "highlights": [
-      "The complete technical history remains available separately."
+      "Open the full list of changes to see older updates."
     ]
   },
   {

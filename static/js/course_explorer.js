@@ -17,3 +17,15 @@ revealCollegeEntry();
 
 const collegeEntry = document.getElementById('college-entry');
 if (collegeEntry?.open && !location.hash) collegeEntry.scrollIntoView();
+
+const filters = document.getElementById('catalog-scope')?.form;
+if (filters) {
+  const apply = filters.querySelector('button[type="submit"]');
+  const search = filters.elements.q;
+  const updateButton = () => { apply.hidden = !search.value.trim(); };
+  updateButton();
+  search.addEventListener('input', () => { apply.hidden = false; });
+  filters.addEventListener('change', event => {
+    if (event.target.matches('select') && !search.value.trim()) filters.requestSubmit();
+  });
+}

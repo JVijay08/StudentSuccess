@@ -28,6 +28,11 @@
 
 
 (() => {
+  const sort = document.querySelector('.queue-tools select[name="sort"]');
+  if (sort) {
+    sort.form.querySelector('button').hidden = true;
+    sort.addEventListener('change', () => sort.form.requestSubmit());
+  }
   const form=document.getElementById('task-form');
   if(!form)return;
   const rule=form.elements.recurrence_rule;

@@ -118,8 +118,8 @@ def test_start_history_group_label_and_delay_display(app, authed_client):
     assert "Late math essay" in body
     assert "2.0 hr late" in body
 
-    assert "Typed reading" in body
-    assert "no start data" in body
+    assert "Typed reading" not in body.split("<caption>Recent completed tasks</caption>")[1].split("</table>")[0]
+    assert "no start data" not in body
 
 
 def test_start_history_empty_state(app, authed_client):

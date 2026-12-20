@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const controls = pills(['All', 'General', 'Appearance', 'Tasks', 'Account'], 'Settings sections', name => {
       const input = document.querySelector('[data-settings-search] input'); if (input) {input.value = ''; input.dispatchEvent(new Event('input'));}
-      sections.forEach(section => {section.hidden = name !== 'All' && category(section) !== name; if (!section.hidden && name !== 'All') section.open = true;});
+      sections.forEach(section => {section.hidden = name !== 'All' && category(section) !== name; if (!section.hidden && name !== 'All') section.open = !section.classList.contains('regional-options');});
       if (account) account.hidden = name !== 'All' && name !== 'Account';
       // Search listeners may reset selection; reflect the chosen section last.
       controls.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.textContent === name)));

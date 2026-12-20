@@ -195,3 +195,16 @@ body .planned-list .planned-course-detail form{margin-block:10px}
 body .planned-list .planned-course-detail button{width:auto;height:auto;max-width:100%}
 body .focus-utilities{margin:0 0 16px}
 body.course-browser .extra-filters label{margin-top:10px}
+
+/* Keep secondary controls quiet until requested. */
+.archive-actions:not([open]) > form,
+.planned-course-detail:not([open]) > :not(summary),
+.course-capacity:not([open]) > :not(summary),
+.queue-tools button[hidden], .filter-panel button[hidden] { display: none !important; }
+.planned-course-detail .prep-hint { display: inline; margin-inline-start: .6rem; font-weight: normal; }
+body #settings-save-bar:not(.has-changes) { position: static; background: transparent; box-shadow: none; border-color: transparent; padding-block: .25rem; }
+body #settings-save-bar:not(.has-changes) button { background: transparent; color: inherit; box-shadow: none; }
+body .legal-footer nav { flex-wrap: wrap; gap: .25rem 1rem; }
+body .update-search { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+body .update-search[hidden] { display: none; }
+body .update-search #update-query { max-width: 14rem; }

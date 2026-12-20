@@ -58,7 +58,7 @@ def main():
             assert page.url == plan_url
             click("Explore Courses")
             page.locator('[name="subject"]').select_option("Science")
-            page.get_by_role("button", name="Apply filters", exact=True).click()
+            page.wait_for_url('**/*view=*')
             page.wait_for_load_state("networkidle")
             search_url = page.url
             assert "view=" in search_url

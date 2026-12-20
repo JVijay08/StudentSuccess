@@ -130,6 +130,8 @@ def _build_start_history(profile, settings):
         Task.query.filter_by(
             student_profile_id=profile.id, status="completed"
         )
+        .filter(Task.started_at.isnot(None), Task.planned_start_at.isnot(None),
+                Task.timing_excluded.isnot(True))
         .order_by(Task.completed_at.desc())
         .limit(10)
         .all()
@@ -223,11 +225,20 @@ def dashboard():
         missed_starts = [row for row in prioritized_tasks
                          if row['task'].id not in listed and row['task'].status == 'not_started'
                          and row['task'].planned_start_at and _as_utc(row['task'].planned_start_at) < now]
+    next_event = None
+    if not (show_insights or today_rows or overdue_rows or missed_starts):
+        next_event = min(
+            ((_as_utc(value).astimezone(planner_zone), row['task'], label)
+             for row in prioritized_tasks
+             for label, value in [('Due', row['task'].due_at), ('Start', row['task'].planned_start_at)]
+             if value and _as_utc(value).astimezone(planner_zone).date() >= tomorrow
+             and (label == 'Due' or row['task'].status == 'not_started')),
+            key=lambda event: event[0], default=None)
     insights = study_insights(all_tasks, settings, profile.study_hours_per_week if profile else 0)
     return render_template(
         "dashboard.html",
         today_rows=today_rows, missed_starts=missed_starts,
-        tomorrow_rows=tomorrow_rows, insights=insights,
+        tomorrow_rows=tomorrow_rows, next_event=next_event, insights=insights,
         overdue_rows=overdue_rows,
         profile=profile,
         show_insights=show_insights,

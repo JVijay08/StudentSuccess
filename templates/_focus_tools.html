@@ -1,7 +1,7 @@
 <div class="focus-utilities" hidden data-focus-user="{{ g.current_user.id }}-{{ g.current_user.created_at.isoformat() }}">
 <button type="button" class="secondary" id="resume-focus" hidden>Return to focus timer</button>
 <button type="button" class="secondary" data-park-open>Park a thought</button>
-<span>Set distractions aside for later.</span>
+<span id="park-count" aria-live="polite">Set distractions aside for later.</span>
 </div>
 <dialog id="focus-dialog" aria-labelledby="focus-heading">
 <div class="focus-dialog-top"><p>Focus session</p><button type="button" class="secondary" data-focus-close>Back to dashboard</button></div>

@@ -19,5 +19,5 @@
     {% if start_history %}<div class="history-table"><table><caption>Recent completed tasks</caption><thead><tr><th scope="col">Task</th><th scope="col">Start delay</th><th scope="col">Completed</th></tr></thead><tbody>{% for entry in start_history %}<tr><td>{{ entry.title }}</td><td>{{ entry.delay_display }}</td><td>{{ entry.completed_at_display }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
     {% if estimate_accuracy.overall %}<p>Overall duration: {{ estimate_accuracy.overall.rate }} times estimated.</p>{% endif %}
   </details>
-  <details><summary>About these measurements</summary><p>Early starts count as on time. Average lateness counts only minutes after the planned start; early starts do not cancel late starts. Charts use completed tasks with recorded times and exclude parent projects to avoid counting their steps twice. Median lateness: {{ timing.median_lateness }}.</p></details>
+  <details><summary>About these measurements</summary><p>Early starts count as on time. Median lateness is {{ timing.median_lateness }}. Charts use completed tasks and steps with timing data, excluding parent projects.</p></details>
 </section>
