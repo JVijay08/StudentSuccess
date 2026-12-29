@@ -15,7 +15,7 @@ def test_public_home_focuses_on_account_creation(app):
     assert b"Try adding a task" in response.data
     assert b"landing-task-form" in response.data
     assert b"Try this sample freely" not in response.data
-    assert b"See what is due, choose what to start" in response.data
+    assert b"Keep classes and assignments together. Know what to start next." in response.data
     assert b"Plan your courses" in response.data
     assert b"Free to use. Start with a username and password." in response.data
     assert b'property="og:image"' in response.data

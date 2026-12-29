@@ -27,8 +27,8 @@ def test_dismissal_persists_per_account_and_page(app):
     response = client.post('/help/guides/today/dismiss', data={'csrf_token': token}, headers={'Accept': 'application/json'})
     assert response.json == {'saved': True}
     assert 'data-first-visit="false"' in client.get('/dashboard').get_data(as_text=True)
-    assert 'data-first-visit="true"' in client.get('/tasks').get_data(as_text=True)
-    assert 'data-first-visit="true"' in client.get('/dashboard?view=insights').get_data(as_text=True)
+    assert 'data-first-visit="false"' in client.get('/tasks').get_data(as_text=True)
+    assert 'data-first-visit="false"' in client.get('/dashboard?view=insights').get_data(as_text=True)
     # A separate browser session for the same account observes the saved preference.
     second_device = raw_client(app)
     login(second_device, credentials)
@@ -110,18 +110,8 @@ def test_additive_guide_table_creation_preserves_existing_account(app):
         assert PageGuideDismissal.query.count() == 0
 
 
-def test_signin_has_first_visit_guide_and_compact_password_control(app):
+def test_signin_has_no_automatic_page_guide(app):
     body = raw_client(app).get('/login').get_data(as_text=True)
-    assert 'id="page-guide"' in body
-    assert 'data-first-visit="true"' in body
+    assert 'id="page-guide"' not in body
     assert 'class="signin-password-wrap"' in body
-    assert 'Can&#39;t remember your password?' in body or "Can't remember your password?" in body
-    assert 'We do not collect an email address' not in body
-
-
-def test_signin_guide_dismissal_works_without_account(app):
-    client = raw_client(app)
-    assert 'data-first-visit="true"' in client.get('/login').get_data(as_text=True)
-    response = client.post('/help/guides/sign-in/dismiss', data={'csrf_token': csrf(client, '/login')}, headers={'Accept': 'application/json'})
-    assert response.json == {'saved': True}
-    assert 'data-first-visit="false"' in client.get('/login').get_data(as_text=True)
+    assert "Can't remember your password?" in body

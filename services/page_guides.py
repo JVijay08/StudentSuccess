@@ -5,8 +5,6 @@ from models import PageGuideDismissal
 
 
 GUIDES = {
-    "sign-in": {"title": "Welcome back", "intro": "Use the username and password you chose when you made your account.",
-                "steps": [("Enter your username", "Usernames are not email addresses."), ("Enter your password", "Choose Keep me signed in only on your own device."), ("Need a reminder?", "Use the password you saved. We cannot send a reset email for accounts without an email address.")]},
     "today": {"title": "Welcome to your Today queue", "intro": "Start small: add one assignment, then choose what to work on next.",
               "steps": [("Add an assignment", "Open Tasks and enter a deadline and time estimate."), ("Choose a starting point", "Review the suggested order; the task menu explains why each item is recommended."), ("Make a little progress", "Press Start when you begin and Complete when you finish.")], "endpoint": "tasks.tasks", "action": "Add your first assignment"},
     "tasks": {"title": "Keep your assignments together", "intro": "Add your real coursework here, then take it one task at a time.",
@@ -40,9 +38,6 @@ GUIDES = {
 }
 
 ENDPOINT_GUIDES = {
-    "auth.login": "sign-in",
-    "sign-in": {"title": "Welcome back", "intro": "Use the username and password you chose when you made your account.",
-                "steps": [("Enter your username", "Usernames are not email addresses."), ("Enter your password", "Choose Keep me signed in only on your own device."), ("Need a reminder?", "Use the password you saved. We cannot send a reset email for accounts without an email address.")]},
     "main.dashboard": "today", "tasks.tasks": "tasks", "tasks.task_detail": "steps",
     "tasks.edit_task": "edit-task", "courses.course_explorer": "courses",
     "courses.course_detail": "course-detail", "courses.course_plan": "course-plan",
@@ -55,9 +50,6 @@ ENDPOINT_GUIDES = {
 
 def guide_context():
     user = getattr(g, "current_user", None)
-    if request.endpoint == "auth.login" and request.method == "GET" and not session.get("user_id"):
-        return {"page_guide": dict(GUIDES["sign-in"], key="sign-in"),
-                "page_guide_dismissed": session.get("signin_guide_dismissed", False)}
     if not user or not user.onboarding_completed or session.get("tutorial_mode") or request.method != "GET":
         return {"page_guide": None}
     key = ENDPOINT_GUIDES.get(request.endpoint)
@@ -65,5 +57,8 @@ def guide_context():
         key = "insights"
     if not key:
         return {"page_guide": None}
+    # Show one contextual guide automatically per account across the whole site.
+    # Other pages remain available through their Page guide button and Quick Guide.
+    dismissed_any = PageGuideDismissal.query.filter_by(user_id=user.id).first() is not None
     return {"page_guide": dict(GUIDES[key], key=key),
-            "page_guide_dismissed": db.session.get(PageGuideDismissal, (user.id, key)) is not None}
+            "page_guide_dismissed": dismissed_any}

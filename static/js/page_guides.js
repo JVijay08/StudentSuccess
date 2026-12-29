@@ -13,7 +13,10 @@
   opener.hidden = false;
   opener.addEventListener('click', open);
   document.getElementById('page-guide-later').addEventListener('click', close);
-  dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    form.requestSubmit(document.getElementById('page-guide-later'));
+  });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (saving) return;

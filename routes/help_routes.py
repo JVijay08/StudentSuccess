@@ -16,18 +16,9 @@ def index():
 
 
 @help_bp.post("/help/guides/<guide_key>/dismiss")
+@login_required
 def dismiss(guide_key):
-    verify_csrf()
-    if guide_key == "sign-in" and not session.get("user_id"):
-        session["signin_guide_dismissed"] = True
-        if request.accept_mimetypes.best == "application/json":
-            return jsonify(saved=True)
-        return redirect(url_for("auth.login"))
-    if not session.get("user_id"):
-        return login_required(lambda: None)()
-    from flask import g
-    from services.auth_service import login_required as require_login
-    return require_login(_dismiss_authenticated)(guide_key)
+    return _dismiss_authenticated(guide_key)
 
 
 def _dismiss_authenticated(guide_key):
