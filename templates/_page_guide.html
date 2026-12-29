@@ -9,7 +9,7 @@
     {% if page_guide.endpoint is defined %}<a class="page-guide-next" href="{{ nav_url(page_guide.endpoint) }}">{{ page_guide.action }} &rarr;</a>{% endif %}
     <form id="page-guide-dismiss" action="{{ url_for('help.dismiss', guide_key=page_guide.key) }}" method="post">{% include '_csrf_field.html' %}<button type="submit">Got it</button><button type="submit" class="secondary" id="page-guide-later">Close for now</button></form>
     <p id="page-guide-status" role="status" aria-live="polite"></p>
-    <p class="page-guide-footnote">This welcome appears once. Open Page guide any time, or find every guide in the settings menu.</p>
+    <p class="page-guide-footnote">This page guide appears once for a new account. Open Page guide any time, or find every guide in the settings menu.</p>
   </div>
 </dialog>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/page_guides.css') }}">

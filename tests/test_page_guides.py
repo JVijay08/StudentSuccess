@@ -1,6 +1,8 @@
 from flask.testing import FlaskClient
+from datetime import timedelta
 from extensions import db
 from models import PageGuideDismissal, User
+from services.page_guides import PAGE_GUIDE_ROLLOUT_AT
 from tests.account_helpers import create, csrf, login
 
 
@@ -27,8 +29,8 @@ def test_dismissal_persists_per_account_and_page(app):
     response = client.post('/help/guides/today/dismiss', data={'csrf_token': token}, headers={'Accept': 'application/json'})
     assert response.json == {'saved': True}
     assert 'data-first-visit="false"' in client.get('/dashboard').get_data(as_text=True)
-    assert 'data-first-visit="false"' in client.get('/tasks').get_data(as_text=True)
-    assert 'data-first-visit="false"' in client.get('/dashboard?view=insights').get_data(as_text=True)
+    assert 'data-first-visit="true"' in client.get('/tasks').get_data(as_text=True)
+    assert 'data-first-visit="true"' in client.get('/dashboard?view=insights').get_data(as_text=True)
     # A separate browser session for the same account observes the saved preference.
     second_device = raw_client(app)
     login(second_device, credentials)
@@ -39,6 +41,20 @@ def test_dismissal_persists_per_account_and_page(app):
     assert client.post('/help/guides/today/dismiss', data={'csrf_token': token}).status_code == 302
     with app.app_context():
         assert PageGuideDismissal.query.count() == 1
+
+
+def test_accounts_that_precede_guide_rollout_do_not_get_automatic_popups(app):
+    client = raw_client(app)
+    credentials, _ = create(client)
+    with app.app_context():
+        user = User.query.filter_by(username=credentials['username']).one()
+        user.created_at = PAGE_GUIDE_ROLLOUT_AT - timedelta(seconds=1)
+        db.session.commit()
+    for path in ['/dashboard', '/tasks', '/courses/plan']:
+        body = client.get(path).get_data(as_text=True)
+        assert 'id="page-guide"' in body
+        assert 'data-first-visit="false"' in body
+    assert 'id="page-guide-open"' in client.get('/tasks').get_data(as_text=True)
 
 
 def test_dismissal_requires_csrf_and_accepts_only_known_guides(app):

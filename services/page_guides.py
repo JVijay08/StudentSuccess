@@ -1,4 +1,5 @@
 """Short, contextual introductions shared by the page cards and Quick Guide."""
+from datetime import datetime, timezone
 from flask import g, request, session
 from extensions import db
 from models import PageGuideDismissal
@@ -47,6 +48,19 @@ ENDPOINT_GUIDES = {
     "ai.new_assignment": "ai-draft", "ai.plan": "ai-draft", "ai.review": "ai-draft",
 }
 
+# Accounts that existed before page guides launched already know the planner.
+# Only accounts created after this rollout date receive automatic first-visit cards.
+PAGE_GUIDE_ROLLOUT_AT = datetime(2026, 12, 29, 5, 5, tzinfo=timezone.utc)
+
+
+def _created_after_guide_rollout(user):
+    created_at = getattr(user, "created_at", None)
+    if created_at is None:
+        return False
+    if created_at.tzinfo is None:
+        created_at = created_at.replace(tzinfo=timezone.utc)
+    return created_at >= PAGE_GUIDE_ROLLOUT_AT
+
 
 def guide_context():
     user = getattr(g, "current_user", None)
@@ -57,8 +71,7 @@ def guide_context():
         key = "insights"
     if not key:
         return {"page_guide": None}
-    # Show one contextual guide automatically per account across the whole site.
-    # Other pages remain available through their Page guide button and Quick Guide.
-    dismissed_any = PageGuideDismissal.query.filter_by(user_id=user.id).first() is not None
+    # A new account sees each contextual guide once. Existing accounts retain manual help.
+    dismissed = db.session.get(PageGuideDismissal, (user.id, key)) is not None
     return {"page_guide": dict(GUIDES[key], key=key),
-            "page_guide_dismissed": dismissed_any}
+            "page_guide_dismissed": not _created_after_guide_rollout(user) or dismissed}
