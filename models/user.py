@@ -13,6 +13,7 @@ class User(db.Model):
     auth_version = db.Column(db.Integer, nullable=False, default=0)
     calendar_subscription = db.relationship('CalendarSubscription', cascade='all, delete-orphan', uselist=False)
     account_requests = db.relationship('AccountRequest', cascade='all, delete-orphan')
+    page_guide_dismissals = db.relationship('PageGuideDismissal', cascade='all, delete-orphan')
     created_at = db.Column(
         db.DateTime(timezone=True), nullable=False, default=get_current_time
     )

@@ -5,8 +5,8 @@ from routes.tutorial_routes import STEPS
 
 
 def token(client, path='/'):
-    html=client.get(path).get_data(as_text=True)
-    return re.search(r'name="csrf_token" value="([^"]+)"', html).group(1)
+    from tests.account_helpers import csrf
+    return csrf(client, path)
 
 
 def test_tutorial_isolated_navigation_and_cleanup(app):

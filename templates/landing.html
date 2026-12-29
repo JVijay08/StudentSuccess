@@ -6,8 +6,7 @@
   <meta name="theme-color" content="#18283d">
   <title>{{ seo.title }}</title>
   {% include '_accessibility_head.html' %}
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css', v='20261014-preview') }}">
-  <script src="{{ url_for('static', filename='js/landing.js', v='20261014-preview') }}" defer></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css', v='20261228-tryout') }}">
 </head>
 <body class="fieldnotes-landing">
   {% include '_accessibility_body.html' %}
@@ -20,32 +19,30 @@
     <section class="landing-hero" aria-labelledby="landing-title">
       <div class="landing-intro">
         <h1 id="landing-title">Your courses.<br>Your next assignment.</h1>
-        <p class="landing-small">Built by a student, for students.</p><p class="landing-lede">See what is due, choose what to start, and keep your course plan nearby.</p>
+        <p class="landing-lede">See what is due, choose what to start, and keep your course plan nearby.</p>
 
-        <div class="landing-actions"><form method="post" action="{{ url_for('tutorial.start') }}">{% include '_navigation_fields.html' %}<input type="hidden" name="csrf_token" value="{{ access_csrf_token() }}"><button class="primary-action">Start tutorial</button></form><a href="{{ nav_url('auth.register') }}">Create an account</a></div>
-        <p class="landing-small">The tutorial is free to try. No account or credit card needed.</p>
+        <div class="landing-actions"><a class="primary-action" href="{{ nav_url('auth.register') }}">Create an account</a><a href="{{ nav_url('auth.login') }}">Sign in</a></div>
+        <p class="landing-small">Free to use. Start with a username and password.</p>
       </div>
-      <div class="landing-notebook" aria-label="Interactive example planner">
-        <p class="sample-assurance"><strong>Try this sample freely.</strong> Changes here stay on this page; nothing is saved or sent to AI.</p><div class="notebook-heading"><strong>Your working notebook</strong><span>Example planner</span></div>
-        <div class="preview-tabs" hidden role="tablist" aria-label="Explore the planner"><button role="tab" id="tab-today" aria-controls="preview-today" aria-selected="true">Today</button><button role="tab" id="tab-steps" aria-controls="preview-steps" aria-selected="false" tabindex="-1">Project steps</button><button role="tab" id="tab-courses" aria-controls="preview-courses" aria-selected="false" tabindex="-1">Courses</button></div>
-        <section id="preview-today" class="notebook-page">
-          <p class="landing-small">START HERE</p><h2>Draft your introduction</h2><p>Composition &middot; 45 minutes &middot; Due tonight</p>
-          <button type="button" class="secondary" id="sample-scenario" hidden>Try another priority scenario</button><p class="notebook-reason" id="sample-priority-reason">A deadline within 24 hours puts this near the top. See why a task is recommended before you begin.</p>
-          <div class="notebook-row"><strong>Review biology notes</strong><span>30 min &middot; Tomorrow</span></div>
-          <div class="notebook-row"><strong>Research paper</strong><span data-sample-count>2 of 5 steps complete</span></div>
-          <label class="landing-small" for="sample-progress">Research paper progress</label><progress id="sample-progress" value="2" max="5">2 of 5 steps</progress>
-        </section>
-        <section id="preview-steps" class="notebook-page" hidden><h2>Turn a paper into steps</h2><p class="sample-prompt">&ldquo;Research paper due next Friday&rdquo;</p><button type="button" id="sample-draft" hidden>Show example breakdown</button><div id="sample-draft-result"><p class="landing-small">Example AI draft. Check off a step to try it.</p><ul class="sample-steps">{% for title in ['Choose a topic', 'Collect sources', 'Write an outline', 'Draft the paper', 'Revise and cite sources'] %}<li><label><input type="checkbox" data-sample-step disabled{% if loop.index <= 2 %} checked{% endif %}> <span>{{ title }}</span></label></li>{% endfor %}</ul></div><p id="sample-status" class="landing-small" role="status">2 of 5 steps complete</p></section>
-        <section id="preview-courses" class="notebook-page" hidden><p class="landing-small">YOUR COURSES, TOGETHER</p><h2>A semester that fits</h2><p>High school and college courses can share one plan.</p><div class="notebook-row"><strong>AP Biology</strong><span>High school</span></div><div class="notebook-row"><strong>English Composition I</strong><span>Dual enrollment &middot; 3 credits</span></div><div class="notebook-row"><strong>Precalculus</strong><span>High school</span></div><p class="notebook-reason">Compare workload before adding another course. Confirm requirements with your school counselor.</p></section>
-      </div>
+      <section class="landing-task-tryout" aria-labelledby="tryout-title">
+        <p class="landing-small">NO SIGNUP NEEDED</p><h2 id="tryout-title">Try adding a task</h2>
+        <p>See how a deadline and estimate become a clear next step. This stays in your browser.</p>
+        <form id="landing-task-form" class="landing-task-form">
+          <label for="sample-task-title">What do you need to do?</label>
+          <input id="sample-task-title" name="title" maxlength="100" placeholder="e.g. Finish biology lab questions" required>
+          <div class="landing-task-fields"><label for="sample-task-course">Course (optional)<input id="sample-task-course" name="course" maxlength="40" placeholder="Biology"></label><label for="sample-task-minutes">Minutes<select id="sample-task-minutes" name="minutes"><option>15</option><option selected>30</option><option>45</option><option>60</option><option>90</option></select></label></div>
+          <label for="sample-task-due">When is it due?<select id="sample-task-due" name="due"><option value="today">Today</option><option value="tomorrow">Tomorrow</option><option value="week">Later this week</option></select></label>
+          <button type="submit">Add to sample day</button>
+        </form>
+        <div class="landing-sample-result" id="landing-sample-result" aria-live="polite"><p class="landing-small">YOUR SAMPLE DAY</p><p id="landing-sample-empty">Add a task above to see it here.</p><ol id="landing-sample-list"></ol></div>
+      </section>
     </section>
-
-    <details class="landing-section"><summary>Why use this instead of a regular checklist?</summary><p>A checklist records what needs doing. StudentSuccess also ranks active work by status, deadlines, planned starts, and your estimates, with a reason you can inspect. You stay in control of what to start.</p><p>Split large assignments into steps and keep your course plan alongside your daily tasks.</p></details><section id="features" class="landing-section" aria-labelledby="features-title" tabindex="-1">
-      <div class="section-heading"><div><h2 id="features-title">What are you working on?</h2><p>A semester of classes, a paper due Friday, or tonight's homework.</p></div></div>
+    <section id="features" class="landing-section" aria-labelledby="features-title" tabindex="-1">
+      <div class="section-heading"><div><h2 id="features-title">A little clarity for coursework</h2></div></div>
       <dl class="landing-feature-list">
-        <div><dt><svg class="feature-sketch" viewBox="0 0 72 50" aria-hidden="true" focusable="false"><rect x="5" y="6" width="62" height="38" rx="4"/><path d="M5 17h62M25 17v27M46 17v27"/><path class="sketch-accent" d="M11 24h8v6h-8zM31 33h9v6h-9zM52 24h9v6h-9z"/></svg><span>High school and college courses</span></dt><dd>Keep AP Biology and a college English class in the same plan. Compare workload before choosing another class.</dd></div>
-        <div><dt><svg class="feature-sketch" viewBox="0 0 72 50" aria-hidden="true" focusable="false"><rect x="6" y="5" width="60" height="40" rx="4"/><path d="M29 15h26M29 25h20M29 35h24"/><path class="sketch-check" d="m13 14 3 3 6-6m-9 14 3 3 6-6"/><rect x="13" y="32" width="7" height="7" rx="1"/></svg><span>Projects and smaller steps</span></dt><dd>Give a research paper a deadline, then split it into research, writing, and revision. Edit any AI suggestions before saving.</dd></div>
-        <div><dt><svg class="feature-sketch" viewBox="0 0 72 50" aria-hidden="true" focusable="false"><circle cx="36" cy="26" r="18"/><path d="M31 3h10M36 3v5M51 11l4-4"/><path class="sketch-check" d="M36 14v12l8 5"/><circle class="sketch-accent" cx="36" cy="26" r="2"/></svg><span>A queue with reasons</span></dt><dd>Open Today to pick an assignment. Start with five minutes, or move its planned start when your day changes.</dd></div>
+        <div><dt><svg class="feature-sketch" viewBox="0 0 72 50" aria-hidden="true" focusable="false"><rect x="5" y="6" width="62" height="38" rx="4"/><path d="M5 17h62M25 17v27M46 17v27"/><path class="sketch-accent" d="M11 24h8v6h-8zM31 33h9v6h-9zM52 24h9v6h-9z"/></svg><span>Plan your courses</span></dt><dd>Keep high-school and college courses together and compare the workload before adding more.</dd></div>
+        <div><dt><svg class="feature-sketch" viewBox="0 0 72 50" aria-hidden="true" focusable="false"><rect x="6" y="5" width="60" height="40" rx="4"/><path d="M29 15h26M29 25h20M29 35h24"/><path class="sketch-check" d="m13 14 3 3 6-6m-9 14 3 3 6-6"/><rect x="13" y="32" width="7" height="7" rx="1"/></svg><span>Break projects into steps</span></dt><dd>Turn a large assignment into smaller steps you can review, plan, and finish.</dd></div>
+        <div><dt><svg class="feature-sketch" viewBox="0 0 72 50" aria-hidden="true" focusable="false"><circle cx="36" cy="26" r="18"/><path d="M31 3h10M36 3v5M51 11l4-4"/><path class="sketch-check" d="M36 14v12l8 5"/><circle class="sketch-accent" cx="36" cy="26" r="2"/></svg><span>Know what comes next</span></dt><dd>See an explained task order based on deadlines and progress, then choose where to start.</dd></div>
       </dl>
       <a href="{{ url_for('seo.features') }}">Explore all features &amp; FAQ &rarr;</a>
     </section>
@@ -72,5 +69,5 @@
   <script src="{{ url_for('static', filename='js/accessibility.js') }}"></script>
 
   {% set landing_footer = true %}
-{% include '_legal_footer.html' %}</body>
+{% include '_legal_footer.html' %}<script src="{{ url_for('static', filename='js/landing.js', v='20261228-tryout') }}" defer></script></body>
 </html>

@@ -4,15 +4,20 @@ from models import StudentProfile, Task, User
 from services.auth_service import SESSION_TIMEOUT_MINUTES
 
 
-def test_public_home_explains_real_use_and_offers_demo(app):
+def test_public_home_focuses_on_account_creation(app):
     response = app.test_client().get("/")
 
     assert response.status_code == 200
     assert b"Your courses.<br>Your next assignment." in response.data
-    assert b"Start tutorial" in response.data
-    assert b"No account or credit card needed." in response.data
+    assert b"Start tutorial" not in response.data
+    assert b"No account or credit card needed." not in response.data
+    assert b"Create an account" in response.data
+    assert b"Try adding a task" in response.data
+    assert b"landing-task-form" in response.data
+    assert b"Try this sample freely" not in response.data
     assert b"See what is due, choose what to start" in response.data
-    assert b"High school and college courses" in response.data
+    assert b"Plan your courses" in response.data
+    assert b"Free to use. Start with a username and password." in response.data
     assert b'property="og:image"' in response.data
     assert b'name="twitter:card" content="summary_large_image"' in response.data
 

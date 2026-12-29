@@ -50,6 +50,10 @@ def create_app(test_config=None):
     app.register_blueprint(main_bp)
     app.register_blueprint(profile_bp)
     app.register_blueprint(settings_bp)
+    from routes.help_routes import help_bp
+    from services.page_guides import guide_context
+    app.register_blueprint(help_bp)
+    app.context_processor(guide_context)
     from routes.calendar_routes import calendar_bp
     app.register_blueprint(calendar_bp)
     from routes.term_routes import term_bp

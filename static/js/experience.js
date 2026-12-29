@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const prefs = document.createElement('section'); prefs.className = 'storage-card';
     const heading = document.createElement('h2'); heading.textContent = 'Reset guide preferences';
-    const text = document.createElement('p'); text.textContent = 'Show the welcome message and planner guide again. Your plan, account, and focus notes are kept.';
+    const text = document.createElement('p'); text.textContent = 'Reset the browser-only planner guide. Signed-in welcome cards stay dismissed; reopen them with Page guide or Quick Guide. Your plan, account, and focus notes are kept.';
     const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Reset guide preferences';
     const status = document.createElement('p'); status.setAttribute('role', 'status');
     button.addEventListener('click', () => {

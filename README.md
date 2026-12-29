@@ -6,7 +6,7 @@ StudentSuccess is an academic planner for high school and college students. It c
 
 **[Open StudentSuccess](https://studentsuccess.onrender.com/)** | [Screenshot gallery](docs/screenshots/README.md) | [Project updates](https://studentsuccess.onrender.com/updates)
 
-Choose **Start tutorial** on the live site for a guided, interactive practice workspace. No registration is required for the tutorial.
+Create an account to get started. After signing in, short page guides explain the workspace; **Quick Guide** in the settings menu includes a separate practice walkthrough.
 
 ![StudentSuccess dashboard with a recommended next task](docs/screenshots/dashboard-current-2026-09-30.png)
 
@@ -44,9 +44,9 @@ Screenshots refreshed **September 30, 2026**, using isolated synthetic sample da
 
 ## Try it
 
-1. Visit [the live site](https://studentsuccess.onrender.com/) and choose **Start tutorial** to explore an isolated practice account. The guide demonstrates real controls; exiting removes the practice data.
-2. For a persistent planner, create a nickname-style username and password, then complete onboarding. No email, full name, or student ID is required.
-3. Add courses and assignments, then use the dashboard to choose a next step.
+1. Create an account and personalize your planner. On your first visit to each workspace page, a short guide explains the next steps. **Got it** saves your dismissal; **Page guide** reopens it.
+2. Open Tasks and add one assignment with a deadline and time estimate; add courses as you build your plan.
+3. Use Today to choose a next step. The settings menu keeps Quick Guide and the practice tutorial available whenever you need them.
 
 Save your credentials: email password recovery is not available. Actual course names and everyday tasks are welcome; leave out full names, student IDs, contact details, and sensitive records. The entry acknowledgment is not automatic detection or redaction.
 
@@ -92,7 +92,7 @@ python -m pip install -r requirements.txt
 python -m flask --app app run
 ~~~
 
-Open http://127.0.0.1:5000. Startup creates the local database in instance/studentsuccess.db. Create a local account or start the tutorial; no hosted-account credentials are needed.
+Open http://127.0.0.1:5000. Startup creates the local database in instance/studentsuccess.db. Create a local account; the signed-in settings menu offers a Quick Guide and practice tutorial. No hosted-account credentials are needed.
 
 ### Checks and screenshots
 

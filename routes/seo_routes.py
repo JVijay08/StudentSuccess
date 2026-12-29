@@ -6,7 +6,7 @@ from flask import Blueprint, Response, current_app, render_template, request, se
 seo_bp=Blueprint('seo',__name__)
 PAGES={
     'main.home':('StudentSuccess | Student Planner for Tasks & Courses',
-        'Plan assignments, break projects into subtasks, and organize high-school, dual-enrollment, and college courses. Try the interactive StudentSuccess tutorial.'),
+        'Plan assignments, break projects into subtasks, and organize high-school, dual-enrollment, and college courses. Create an account and start with one assignment.'),
     'seo.features':('Student Planner Features & FAQ | StudentSuccess',
         'Explore task prioritization, repeating assignments, course planning, dual enrollment, and Google Calendar deadline copies in StudentSuccess.'),
     'main.updates':('StudentSuccess Updates | Planner Features & Fixes',

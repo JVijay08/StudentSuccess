@@ -1,13 +1,13 @@
 # Tutorial, repeating tasks, and Google Calendar
 
-The public Start tutorial entry and workspace menu open an isolated sample
-account. The guide follows real navigation, allows exercises to be skipped, and
+The signed-in workspace menu and Quick Guide open an isolated sample
+account. The public homepage focuses on account creation; its interactive preview
+and tutorial promotion have been removed. The guide follows real navigation, allows exercises to be skipped, and
 supports back/jump/exit. Existing users return to their original account after
 exit; normal session expiry and credential-revocation checks still apply. Exiting
 deletes the sample account and its data. Abandoned practice accounts use the
 existing stale-demo cleanup. Core guide navigation also works without JavaScript.
-The legacy `/demo` route remains for compatibility; public entry points use the
-CSRF-protected tutorial route.
+The legacy `/demo` and CSRF-protected tutorial routes remain available for compatibility.
 
 New task creation interprets the date as the inclusive repeat-through date when
 a frequency is selected. The start defaults to today in the planner timezone;

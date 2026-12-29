@@ -1,0 +1,17 @@
+{% if page_guide %}
+<div class="page-guide-launch"><button type="button" id="page-guide-open" class="secondary" hidden>Page guide <span aria-hidden="true">?</span></button><noscript><a href="{{ url_for('help.index') }}#{{ page_guide.key }}">Read this page's guide</a></noscript></div>
+<dialog id="page-guide" aria-labelledby="page-guide-title" aria-describedby="page-guide-intro" data-first-visit="{{ 'false' if page_guide_dismissed else 'true' }}">
+  <div class="page-guide-card">
+    <p class="page-guide-eyebrow">A QUICK START</p>
+    <h2 id="page-guide-title" tabindex="-1">{{ page_guide.title }}</h2>
+    <p id="page-guide-intro">{{ page_guide.intro }}</p>
+    <ol class="page-guide-steps">{% for title, description in page_guide.steps %}<li><span class="page-guide-number" aria-hidden="true">{{ loop.index }}</span><div><h3>{{ title }}</h3><p>{{ description }}</p></div></li>{% endfor %}</ol>
+    {% if page_guide.endpoint is defined %}<a class="page-guide-next" href="{{ nav_url(page_guide.endpoint) }}">{{ page_guide.action }} &rarr;</a>{% endif %}
+    <form id="page-guide-dismiss" action="{{ url_for('help.dismiss', guide_key=page_guide.key) }}" method="post">{% include '_csrf_field.html' %}<button type="submit">Got it</button><button type="button" class="secondary" id="page-guide-later">Close for now</button></form>
+    <p id="page-guide-status" role="status" aria-live="polite"></p>
+    <p class="page-guide-footnote">Got it keeps this card dismissed for your account. Reopen it with Page guide, or find every guide in the settings menu.</p>
+  </div>
+</dialog>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/page_guides.css') }}">
+<script src="{{ url_for('static', filename='js/page_guides.js') }}" defer></script>
+{% endif %}
