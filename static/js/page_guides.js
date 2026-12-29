@@ -12,7 +12,6 @@
   function close() { dialog.close(); opener.focus(); }
   opener.hidden = false;
   opener.addEventListener('click', open);
-  document.getElementById('page-guide-later').addEventListener('click', close);
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
     form.requestSubmit(document.getElementById('page-guide-later'));

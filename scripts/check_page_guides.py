@@ -92,6 +92,10 @@ def main():
             other_page = other.new_page()
             other_page.goto(origin + '/dashboard')
             expect(other_page.locator('#page-guide')).to_be_visible()
+            other_page.get_by_role('button', name='Close for now').click()
+            expect(other_page.locator('#page-guide')).not_to_be_visible()
+            other_page.reload()
+            expect(other_page.locator('#page-guide')).not_to_be_visible()
             checks.append('One account dismissing a guide does not affect another')
 
             no_js = browser.new_context(java_script_enabled=False)
