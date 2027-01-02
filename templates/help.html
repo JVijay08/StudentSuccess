@@ -14,7 +14,9 @@
     <label class="guide-search-label" for="guide-search">Find a page or task</label>
     <input id="guide-search" type="search" placeholder="Try tasks, calendar, courses…" autocomplete="off">
     <nav aria-label="Guide topics" class="guide-topics">
-      {% for key, guide in guides.items() %}<button type="button" data-guide-key="{{ key }}">{{ guide.title }}</button>{% endfor %}
+      {% for category, keys in [('Assignments',['today','tasks','steps','edit-task','ai-draft']),('Academic planning',['courses','course-detail','course-plan','compare','terms','colleges']),('Workspace',guides.keys()|reject('in',['today','tasks','steps','edit-task','ai-draft','courses','course-detail','course-plan','compare','terms','colleges'])|list)] %}
+      <details open><summary>{{ category }}</summary>
+      {% for key in keys if key in guides %}{% set guide=guides[key] %}<button type="button" data-guide-key="{{ key }}">{{ guide.title }}</button>{% endfor %}</details>{% endfor %}
     </nav>
     {% for key, guide in guides.items() %}
       <section class="panel guide-reference" id="{{ key }}" data-guide-topic="{{ key }}">

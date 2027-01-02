@@ -12,6 +12,7 @@
     buttons.forEach(button => {
       const match = matches.some(topic => topic.dataset.guideTopic === button.dataset.guideKey);
       button.hidden = !match;
+      if (query && match) button.closest('details').open = true;
       if (button.dataset.guideKey === selected) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     });

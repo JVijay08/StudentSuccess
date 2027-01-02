@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | StudentSuccess</title><link rel="stylesheet" href="{{ url_for('static',filename='css/onboarding.css') }}">{% include '_accessibility_head.html' %}<link rel="stylesheet" href="{{ url_for('static',filename='css/account.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='css/signin_refinements.css',v='20261228-card') }}"></head>
 <body class="signin-page">{% include '_accessibility_body.html' %}<main id="main-content" class="account-page"><section class="account-sheet">
-<a class="back-link" href="/">Back to home</a><h1>Sign in</h1><p>Open your saved courses and assignments.</p>
+<a class="back-link" href="/">Back to home</a><p class="eyebrow">StudentSuccess</p><h1>Sign in</h1><p>Open your saved courses and assignments.</p>
 {% if errors %}<div id="signin-errors" class="form-errors" role="alert" tabindex="-1">{% for error in errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
 {% if request.args.get('reason') == 'session' %}<p role="status">Your session has ended. Sign in again to continue. Your saved tasks are still there. An action submitted after the session ended was not saved; check it after signing in.</p>{% endif %}
 <form method="post" id="signin-form"><input type="hidden" name="csrf_token" value="{{ access_csrf_token() }}"><input type="hidden" name="next" value="{{ navigation_resume }}">

@@ -111,3 +111,38 @@
 @media (prefers-reduced-motion: reduce) {
   body:has(.app-bar) *, body:has(.app-bar) *::before, body:has(.app-bar) *::after { scroll-behavior:auto!important; }
 }
+body:has(.legal-footer) {display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body:has(.legal-footer)>.legal-footer {margin-block-start:auto;padding-block:14px}
+body>.legal-footer nav {display:flex;justify-content:center;flex-wrap:wrap;gap:10px 20px}
+body main :is(header,.header-actions,.history-search,.update-search,.calendar-controls,.settings-toolbar) {display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}
+body main header {justify-content:space-between}
+body main header>div {min-width:0}
+body main header a {white-space:normal}
+body main details[open]>summary {margin-bottom:10px}
+body main details.panel[open],body main .streamlined-task {padding:14px 16px}
+body main .streamlined-task p {margin:2px 0}
+body main .streamlined-task h3 {margin:4px 0}
+body main .streamlined-task .actions {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+body main .account-sheet {border:1px solid var(--line);border-radius:12px;background:var(--white);padding:clamp(18px,3vw,32px)}
+body main .guide-topics {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));align-items:start;gap:16px}
+.guide-topics details button {display:block;width:100%;text-align:left;margin-block:4px}
+body main .insight-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:center}
+body main .insight-row progress {width:100%}
+body main .settings-group[open] {border-inline-start:4px solid var(--blue)}
+body main #settings-save-bar.has-changes {border:2px solid var(--blue);background:var(--white);padding:10px}
+body main .release-entry {border-block-start:1px solid var(--line);padding-block:18px}
+body main .update-search {margin-block:16px}
+body main .landing-task-form {gap:10px 14px;grid-template-columns:minmax(0,1fr) auto auto auto}
+body main .landing-sample-result ol {max-height:72px}
+.next-label {color:var(--blue)}
+@media(min-width:1100px){
+ body:has(.app-bar)>.legal-footer {margin-inline:248px 0;width:calc(100% - 248px);max-width:none}
+ body:has(.app-bar) .page-guide-launch {position:static;margin:8px 30px 0 auto}
+ body:has(.app-bar) main.calendar-page {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+ body:has(.app-bar) main.calendar-page>:is(header,.feature-note) {grid-column:1/-1;margin:0}
+ body:has(.app-bar) main.calendar-page>.calendar-copies {grid-column:auto}
+}
+@media(max-width:1000px){
+ body main .landing-task-form,body main .insight-row {grid-template-columns:minmax(0,1fr)}
+ body main .landing-task-form>* {grid-column:1}
+}
