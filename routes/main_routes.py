@@ -219,6 +219,19 @@ def dashboard():
     tomorrow_rows = [row for row in prioritized_tasks if any(
         value and _as_utc(value).astimezone(planner_zone).date() == tomorrow
         for value in (row['task'].due_at, row['task'].planned_start_at))]
+    today = datetime.now(planner_zone).date()
+    deadline_counts = {today + timedelta(days=offset): 0 for offset in range(7)}
+    for row in prioritized_tasks:
+        due_at = row['task'].due_at
+        if due_at is None:
+            continue
+        due_day = _as_utc(due_at).astimezone(planner_zone).date()
+        if due_day in deadline_counts:
+            deadline_counts[due_day] += 1
+    max_deadlines = max(deadline_counts.values(), default=0)
+    week_load = [dict(label=day.strftime('%a'), count=count,
+                      percent=round(count * 100 / max_deadlines) if max_deadlines else 0)
+                 for day, count in deadline_counts.items()]
     if not show_insights and 'overdue' not in settings.hidden_cards:
         listed = {row['task'].id for row in today_rows + overdue_rows}
         now = datetime.now(timezone.utc)
@@ -238,7 +251,7 @@ def dashboard():
     return render_template(
         "dashboard.html",
         today_rows=today_rows, missed_starts=missed_starts,
-        tomorrow_rows=tomorrow_rows, next_event=next_event, insights=insights,
+        tomorrow_rows=tomorrow_rows, next_event=next_event, insights=insights, week_load=week_load,
         overdue_rows=overdue_rows,
         profile=profile,
         show_insights=show_insights,

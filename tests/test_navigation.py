@@ -31,7 +31,7 @@ def test_returns_reject_external_or_non_page_destinations(app, target):
 def test_plan_detail_returns_to_plan_with_no_referrer(authed_client):
     complete_profile(authed_client)
     authed_client.post("/courses/plan/add/MATH_AP_STATISTICS", data={"school_year": "11"})
-    plan_url = link(authed_client.get("/dashboard"), "Course load")
+    plan_url = link(authed_client.get("/dashboard"), "Course plan")
     detail_url = link(authed_client.get(plan_url), "Course details")
     detail = authed_client.get(detail_url)
     assert link(detail, "Back to four-year plan") == plan_url

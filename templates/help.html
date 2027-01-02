@@ -1,6 +1,41 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quick Guide | StudentSuccess</title>{% include '_accessibility_head.html' %}<link rel="stylesheet" href="{{ url_for('static', filename='css/page_guides.css') }}"></head>
-<body>{% include '_accessibility_body.html' %}<main id="main-content" class="quick-guide-main"><h1>Quick Guide</h1><p>Pick the page you are using. Start with one small action; you can come back whenever you need.</p>
-<nav aria-label="Guide topics" class="guide-topics">{% for key, guide in guides.items() %}<a href="#{{ key }}">{{ guide.title }}</a>{% endfor %}</nav>
-{% for key, guide in guides.items() %}<section class="panel guide-reference" id="{{ key }}"><h2>{{ guide.title }}</h2><p>{{ guide.intro }}</p><ol class="page-guide-steps">{% for title, description in guide.steps %}<li><span class="page-guide-number" aria-hidden="true">{{ loop.index }}</span><div><h3>{{ title }}</h3><p>{{ description }}</p></div></li>{% endfor %}</ol><form method="post" action="{{ url_for('help.dismiss', guide_key=key) }}">{% include '_csrf_field.html' %}<button class="secondary">Got it — dismiss this welcome card</button></form></section>{% endfor %}
-<section class="panel"><h2>Prefer a hands-on walkthrough?</h2><p>The interactive tutorial uses a separate practice workspace. Your account's assignments stay separate.</p><form method="post" action="{{ url_for('tutorial.start') }}">{% include '_csrf_field.html' %}<button>Start interactive tutorial</button></form></section>
-</main>{% include '_legal_footer.html' %}</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quick Guide | StudentSuccess</title>
+  {% include '_accessibility_head.html' %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/page_guides.css') }}">
+</head>
+<body>
+  {% include '_accessibility_body.html' %}
+  <main id="main-content" class="quick-guide-main">
+    <header><h1>Quick Guide</h1><p>Pick a page, then get back to your work.</p></header>
+    <label class="guide-search-label" for="guide-search">Find a page or task</label>
+    <input id="guide-search" type="search" placeholder="Try tasks, calendar, courses…" autocomplete="off">
+    <nav aria-label="Guide topics" class="guide-topics">
+      {% for key, guide in guides.items() %}<button type="button" data-guide-key="{{ key }}">{{ guide.title }}</button>{% endfor %}
+    </nav>
+    {% for key, guide in guides.items() %}
+      <section class="panel guide-reference" id="{{ key }}" data-guide-topic="{{ key }}">
+        <h2>{{ guide.title }}</h2><p>{{ guide.intro }}</p>
+        <ol class="page-guide-steps">
+          {% for title, description in guide.steps %}
+            <li><span class="page-guide-number" aria-hidden="true">{{ loop.index }}</span><div><h3>{{ title }}</h3><p>{{ description }}</p></div></li>
+          {% endfor %}
+        </ol>
+        <form method="post" action="{{ url_for('help.dismiss', guide_key=key) }}">
+          {% include '_csrf_field.html' %}<button class="secondary">Dismiss this welcome card</button>
+        </form>
+      </section>
+    {% endfor %}
+    <section class="panel">
+      <h2>Prefer a hands-on walkthrough?</h2>
+      <p>The interactive tutorial uses a separate practice workspace, so your account stays untouched.</p>
+      <form method="post" action="{{ url_for('tutorial.start') }}">{% include '_csrf_field.html' %}<button>Start interactive tutorial</button></form>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='js/quick_guide.js', v='20270101-guide') }}" defer></script>
+  {% include '_legal_footer.html' %}
+</body>
+</html>

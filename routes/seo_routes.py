@@ -9,6 +9,8 @@ PAGES={
         'Plan assignments, break projects into subtasks, and organize high-school, dual-enrollment, and college courses. Create an account and start with one assignment.'),
     'seo.features':('Student Planner Features & FAQ | StudentSuccess',
         'Explore task prioritization, repeating assignments, course planning, dual enrollment, and Google Calendar deadline copies in StudentSuccess.'),
+    'seo.about':('About StudentSuccess | Built by a Student',
+        'Meet Jayesh Vijay, the high school student who independently designed and built StudentSuccess to make academic planning clearer.'),
     'main.updates':('StudentSuccess Updates | Planner Features & Fixes',
         'See the latest StudentSuccess improvements to task planning, course selection, accessibility, and the interactive tutorial.'),
 }
@@ -52,6 +54,11 @@ def indexing_policy(response):
 @seo_bp.get('/features')
 def features():
     return render_template('features.html')
+
+
+@seo_bp.get('/about')
+def about():
+    return render_template('about.html')
 
 
 @seo_bp.get('/robots.txt')

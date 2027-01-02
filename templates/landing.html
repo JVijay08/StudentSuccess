@@ -7,13 +7,14 @@
   <title>{{ seo.title }}</title>
   {% include '_accessibility_head.html' %}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css', v='20261229-balanced') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/landing_refinements.css', v='20270101') }}">
 </head>
 <body class="fieldnotes-landing">
   {% include '_accessibility_body.html' %}
   <main id="main-content">
     <nav class="landing-nav" aria-label="Primary navigation">
       <a class="brand" href="{{ nav_url('main.home') }}">StudentSuccess</a>
-      <div class="landing-links"><a href="#features">Features</a><a href="#about">About</a><a href="{{ nav_url('auth.login') }}">Sign in</a></div>
+      <div class="landing-links"><a href="#features">Features</a><a href="{{ url_for('seo.about') }}">About</a><a href="{{ nav_url('auth.login') }}">Sign in</a></div>
     </nav>
 
     <section class="landing-hero" aria-labelledby="landing-title">
@@ -21,8 +22,8 @@
         <h1 id="landing-title">Your courses.<br>Your next assignment.</h1>
         <p class="landing-lede">Keep classes and assignments together. Know what to start next.</p>
 
-        <div class="landing-actions"><a class="primary-action" href="{{ nav_url('auth.register') }}">Create an account</a><a href="{{ nav_url('auth.login') }}">Sign in</a></div>
-        <p class="landing-small">Free to use. Start with a username and password.</p>
+        <div class="landing-actions"><a class="primary-action" href="{{ nav_url('auth.register') }}">Create an account</a></div>
+        <p class="landing-small">Free to use. Start with a username and password. <a href="{{ url_for('legal.notice', page='privacy') }}">Privacy details</a></p>
       </div>
       <section class="landing-task-tryout" aria-labelledby="tryout-title">
         <p class="landing-small">NO SIGNUP NEEDED</p><h2 id="tryout-title">Try adding a task</h2>
@@ -34,35 +35,17 @@
           <label for="sample-task-due">When is it due?<select id="sample-task-due" name="due"><option value="today">Today</option><option value="tomorrow">Tomorrow</option><option value="week">Later this week</option></select></label>
           <button type="submit">Add to sample day</button>
         </form>
-        <div class="landing-sample-result" id="landing-sample-result" aria-live="polite"><p class="landing-small">YOUR SAMPLE DAY</p><p id="landing-sample-empty">Add a task above to see it here.</p><ol id="landing-sample-list"></ol></div>
+        <div class="landing-sample-result" id="landing-sample-result" aria-live="polite" data-count="2"><p class="landing-small">YOUR SAMPLE DAY</p><p id="landing-sample-empty" hidden>Add a task above to see it here.</p><ol id="landing-sample-list"><li><strong>Finish biology lab questions</strong><span>Biology / 30 min / Today</span></li><li><strong>Review chemistry notes</strong><span>Chemistry / 20 min / Tomorrow</span></li></ol></div>
       </section>
     </section>
     <section id="features" class="landing-section" aria-labelledby="features-title" tabindex="-1">
       <div class="section-heading"><div><h2 id="features-title">A little clarity for coursework</h2></div></div>
       <dl class="landing-feature-list">
-        <div><dt><svg class="feature-sketch" viewBox="0 0 72 50" aria-hidden="true" focusable="false"><rect x="5" y="6" width="62" height="38" rx="4"/><path d="M5 17h62M25 17v27M46 17v27"/><path class="sketch-accent" d="M11 24h8v6h-8zM31 33h9v6h-9zM52 24h9v6h-9z"/></svg><span>Plan your courses</span></dt><dd>Keep high-school and college courses together and compare the workload before adding more.</dd></div>
+        <div><dt><svg class="feature-sketch" viewBox="0 0 72 50" aria-hidden="true" focusable="false"><rect x="5" y="6" width="62" height="38" rx="4"/><path d="M5 17h62M25 17v27M46 17v27"/><path class="sketch-accent" d="M11 24h8v6h-8zM31 33h9v6h-9zM52 24h9v6h-9z"/></svg><span>Plan your courses</span></dt><dd>Keep a course plan for high school and college together, and compare the workload before adding more.</dd></div>
         <div><dt><svg class="feature-sketch" viewBox="0 0 72 50" aria-hidden="true" focusable="false"><rect x="6" y="5" width="60" height="40" rx="4"/><path d="M29 15h26M29 25h20M29 35h24"/><path class="sketch-check" d="m13 14 3 3 6-6m-9 14 3 3 6-6"/><rect x="13" y="32" width="7" height="7" rx="1"/></svg><span>Break projects into steps</span></dt><dd>Turn a large assignment into smaller steps you can review, plan, and finish.</dd></div>
         <div><dt><svg class="feature-sketch" viewBox="0 0 72 50" aria-hidden="true" focusable="false"><circle cx="36" cy="26" r="18"/><path d="M31 3h10M36 3v5M51 11l4-4"/><path class="sketch-check" d="M36 14v12l8 5"/><circle class="sketch-accent" cx="36" cy="26" r="2"/></svg><span>Know what comes next</span></dt><dd>See an explained task order based on deadlines and progress, then choose where to start.</dd></div>
       </dl>
       <a href="{{ url_for('seo.features') }}">Explore all features &amp; FAQ &rarr;</a>
-    </section>
-
-    <section id="about" class="landing-section developer-section" aria-labelledby="about-title" tabindex="-1">
-      <div>
-        <h2 id="about-title">About the Developer</h2>
-        <p class="developer-name"><span class="developer-stamp" aria-hidden="true">JV</span>Jayesh Vijay</p>
-        <p class="landing-small">Independent Student Developer</p>
-      </div>
-      <div>
-        <p>I'm Jayesh Vijay, a high school student interested in computer science. I designed, built, and launched StudentSuccess to help students decide what to work on next and keep their coursework organized.</p>
-        <p>I built it with Python, Flask, JavaScript, and PostgreSQL. Student feedback has shaped the planner, course options, and the way work is organized.</p>
-        <nav class="developer-links" aria-label="Developer links">
-          <a href="https://github.com/JVijay08/StudentSuccess" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .5C5.65.5.5 5.75.5 12.23c0 5.18 3.3 9.57 7.87 11.12.58.11.79-.26.79-.57v-2.17c-3.2.71-3.87-1.39-3.87-1.39-.52-1.36-1.28-1.72-1.28-1.72-1.05-.74.08-.72.08-.72 1.16.08 1.77 1.22 1.77 1.22 1.03 1.81 2.7 1.29 3.36.99.1-.77.4-1.29.73-1.59-2.55-.3-5.23-1.31-5.23-5.82 0-1.29.45-2.34 1.2-3.17-.12-.3-.52-1.5.11-3.12 0 0 .98-.32 3.2 1.21a11.13 11.13 0 015.82 0c2.22-1.53 3.2-1.21 3.2-1.21.63 1.62.23 2.82.11 3.12.75.83 1.2 1.88 1.2 3.17 0 4.52-2.68 5.52-5.24 5.81.41.36.78 1.08.78 2.18v3.23c0 .32.21.69.8.57a11.74 11.74 0 007.13-10.89C23.5 5.75 18.35.5 12 .5z"/></svg>
-            GitHub
-          </a>
-        </nav>
-      </div>
     </section>
 
   </main>

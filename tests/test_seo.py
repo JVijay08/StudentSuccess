@@ -7,7 +7,7 @@ from routes.seo_routes import PAGES
 def test_public_metadata_and_canonical_host(app):
     client=app.test_client()
     titles=[]
-    for path in ['/', '/features', '/updates']:
+    for path in ['/', '/features', '/about', '/updates']:
         response=client.get(path+'?campaign=example',base_url='https://untrusted.example')
         html=response.get_data(as_text=True)
         assert response.status_code==200
@@ -17,7 +17,7 @@ def test_public_metadata_and_canonical_host(app):
         assert f'href="https://studentsuccess.onrender.com{path}"' in html
         assert 'property="og:image"' in html and 'name="twitter:card"' in html
         titles.append(re.search(r'<title>(.*?)</title>',html).group(1))
-    assert len(set(titles))==3
+    assert len(set(titles))==4
     image = re.search(r'property="og:image" content="([^"]+)"', html).group(1)
     assert image == 'https://studentsuccess.onrender.com/static/images/studentsuccess-social-preview.png'
     assert 'property="og:image:alt" content="StudentSuccess: Plan less. Start sooner."' in html
@@ -36,7 +36,7 @@ def test_sitemap_only_public_pages_and_robots(app):
     assert response.mimetype=='application/xml'
     root=ElementTree.fromstring(response.data)
     locations=[node.text for node in root.findall('.//{*}loc')]
-    assert set(locations)=={'https://studentsuccess.onrender.com'+p for p in ['/','/features','/updates']}
+    assert set(locations)=={'https://studentsuccess.onrender.com'+p for p in ['/','/features','/about','/updates']}
     robots=client.get('/robots.txt')
     assert robots.mimetype=='text/plain'
     assert b'Sitemap: https://studentsuccess.onrender.com/sitemap.xml' in robots.data

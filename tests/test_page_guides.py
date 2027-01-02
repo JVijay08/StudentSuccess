@@ -71,7 +71,7 @@ def test_dismissal_requires_csrf_and_accepts_only_known_guides(app):
 def test_quick_guide_and_page_coverage(app):
     client = raw_client(app)
     create(client)
-    for path in ['/dashboard', '/tasks', '/courses', '/courses/plan', '/courses/compare', '/terms', '/colleges', '/settings', '/dashboard?view=insights']:
+    for path in ['/dashboard', '/tasks', '/courses', '/courses/plan', '/courses/compare', '/terms', '/colleges', '/settings', '/calendar', '/updates', '/help', '/dashboard?view=insights']:
         response = client.get(path, follow_redirects=True)
         assert response.status_code == 200
         body = response.get_data(as_text=True)

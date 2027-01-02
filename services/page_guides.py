@@ -36,10 +36,15 @@ GUIDES = {
                "steps": [("Provide a calendar", "Use a supported calendar URL or file."), ("Review the preview", "Select only the assignments and changes you want."), ("Confirm the import", "Nothing in the preview is saved until you confirm.")]},
     "ai-draft": {"title": "Start with a draft you control", "intro": "Suggested assignments and steps always need your review.",
                  "steps": [("Describe the work", "Use assignment instructions without private information."), ("Check the draft", "Edit titles, estimates and deadlines for your situation."), ("Save your choices", "A suggestion does not become a task until you confirm it.")]},
+    "updates": {"title": "See what changed", "intro": "Release notes focus on changes that affect your planner.",
+                "steps": [("Scan the highlights", "The newest release appears first."), ("Find a feature", "Search by a task, course or setting."), ("Open the full record", "Technical history is available when you want more detail.")]},
+    "help": {"title": "Find a quick answer", "intro": "Use the search or pick one page guide to focus on a single topic.",
+             "steps": [("Search a topic", "Try a page name or action such as calendar or deadline."), ("Choose one guide", "Only the selected matching guide stays open."), ("Return to your work", "Use the workspace navigation when you are ready.")]},
 }
 
 ENDPOINT_GUIDES = {
-    "main.dashboard": "today", "tasks.tasks": "tasks", "tasks.task_detail": "steps",
+    "main.dashboard": "today", "main.updates": "updates", "help.index": "help",
+    "tasks.tasks": "tasks", "tasks.task_detail": "steps",
     "tasks.edit_task": "edit-task", "courses.course_explorer": "courses",
     "courses.course_detail": "course-detail", "courses.course_plan": "course-plan",
     "courses.course_compare": "compare", "terms.plan": "terms", "terms.edit": "terms",
@@ -50,7 +55,8 @@ ENDPOINT_GUIDES = {
 
 # Accounts that existed before page guides launched already know the planner.
 # Only accounts created after this rollout date receive automatic first-visit cards.
-PAGE_GUIDE_ROLLOUT_AT = datetime(2026, 12, 29, 5, 5, tzinfo=timezone.utc)
+# Existing accounts should not get surprise guides after this interface update.
+PAGE_GUIDE_ROLLOUT_AT = datetime(2027, 1, 2, 2, 59, tzinfo=timezone.utc)
 
 
 def _created_after_guide_rollout(user):

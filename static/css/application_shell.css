@@ -1,0 +1,113 @@
+/* Shared workspace shell. Keep the notebook colors and paper texture from the existing theme. */
+@media (min-width: 1100px) {
+  body:has(.app-bar) { min-height: 100vh; }
+  body:has(.app-bar) .app-bar {
+    position: fixed; z-index: 30; inset: 0 auto 0 0; width: 248px; height: 100vh;
+    padding: 26px 16px 22px; display: flex; flex-direction: column; align-items: stretch;
+    justify-content: flex-start; gap: 28px; background: var(--white); border-right: 1px solid var(--line);
+    border-bottom: 0; box-shadow: 2px 0 12px #18283d0b;
+  }
+  body:has(.app-bar) .app-bar .brand { white-space: normal; padding: 4px 10px 10px; }
+  body:has(.app-bar) .app-bar .brand span { display:block; margin-top:3px; color:var(--muted); font-size:.78rem; font-weight:450; letter-spacing:0; }
+  body:has(.app-bar) .app-bar nav { display:grid; gap:5px; width:100%; margin:0; }
+  body:has(.app-bar) .app-bar nav::before { content:"WORKSPACE"; padding:8px 11px 3px; color:var(--muted); font-size:.7rem; letter-spacing:.08em; }
+  body:has(.app-bar) .app-bar nav a { display:flex; align-items:center; min-height:43px; padding:9px 12px; border-radius:8px; text-decoration:none; font-weight:550; }
+  body:has(.app-bar) .app-bar nav a[aria-current="page"] { color:var(--ink); background:var(--primary-100); font-weight:700; }
+  body:has(.app-bar) .app-bar nav a:hover { background:var(--primary-50); }
+  body:has(.app-bar) .workspace-tools { position:fixed; z-index:40; top:20px; right:auto; bottom:auto; left:198px; }
+  body:has(.app-bar) .workspace-tools>details>summary { min-width:38px; min-height:38px; }
+  body:has(.app-bar) .workspace-tools .utility-panel { left:44px; right:auto; top:0; }
+  body:has(.app-bar) #main-content { width:calc(100% - 248px); max-width:none; margin:0 0 0 248px; padding:28px clamp(28px,3vw,48px) 40px; }
+  body:has(.app-bar) .legal-footer { width:calc(100% - 248px); margin-left:248px; }
+  body:has(.app-bar) .session-warning { left:268px; }
+  body:has(.app-bar) .page-guide-launch { position:fixed; z-index:20; top:12px; right:18px; }
+  body:has(.app-bar) .page-guide-launch button { min-height:38px; padding:7px 12px; }
+}
+
+/* Page-level composition: compact headers and grids, with overflow only inside long lists. */
+@media (min-width: 761px) {
+  body:has(.app-bar) .dashboard-header { display:flex; align-items:center; justify-content:space-between; gap:20px; margin:0 0 16px; }
+  body:has(.app-bar) .dashboard-header h1 { margin:0; font-size:clamp(1.9rem,2.5vw,2.5rem); }
+  body:has(.app-bar) .dashboard-header>p { margin:2px 0 0; }
+  body:has(.app-bar) .focus-card { margin:0; }
+  body:has(.app-bar) .daily-tasks { margin:0; }
+  body:has(.app-bar) .focus-picker { margin:0; }
+  body:has(.app-bar) .dashboard-layout { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(280px,.9fr); gap:16px; align-items:start; }
+  body:has(.app-bar) .dashboard-primary, body:has(.app-bar) .dashboard-secondary { display:grid; gap:14px; min-width:0; }
+  body:has(.app-bar) .dashboard-stat-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0 0 14px; }
+  body:has(.app-bar) .dashboard-stat { padding:13px 16px; }
+  body:has(.app-bar) .dashboard-stat p { margin:0; color:var(--muted); font-size:.83rem; }
+  body:has(.app-bar) .dashboard-stat strong { display:block; margin-top:3px; font-size:1.5rem; line-height:1.2; }
+  body:has(.app-bar) .task-list { max-height:min(52vh,450px); overflow:auto; overscroll-behavior:contain; }
+  body:has(.app-bar) .task-list:focus-within { scroll-margin-block:12px; }
+  body:has(.app-bar) .course-page { max-width:none; }
+  body:has(.app-bar) .plan-grid { grid-template-columns:repeat(4,minmax(200px,1fr)); gap:12px; }
+  body:has(.app-bar) .year-card { padding:14px; }
+  body:has(.app-bar) .study-insights { margin:0; }
+  body:has(.app-bar) .settings-workspace .settings-group { margin-block:8px; }
+  body:has(.app-bar) .settings-workspace .settings-group-body { padding:14px; }
+  body:has(.app-bar) .updates-notebook { max-width:none; }
+  body:has(.app-bar) .task-workspace>header, body:has(.app-bar) .settings-workspace>header,
+  body:has(.app-bar) .calendar-page>header, body:has(.app-bar) .updates-notebook>header { margin-bottom:14px; }
+  body:has(.app-bar) .task-entry { margin:0 0 12px; }
+  body:has(.app-bar) .task-entry[open] { max-height:60vh; overflow:auto; }
+  body:has(.app-bar) .task-progress-summary { margin:8px 0 14px; }
+  body:has(.app-bar) .task-list { padding:14px; }
+  body:has(.app-bar) .queue-heading { align-items:center; }
+  body:has(.app-bar) .queue-heading h2 { margin:0; }
+  body:has(.app-bar) .archive-row { padding:9px 0; }
+  body:has(.app-bar) .updates-page .update-entry { display:grid; grid-template-columns:minmax(0,1fr) minmax(180px,.35fr); gap:20px; padding:16px; }
+  body:has(.app-bar) .updates-page .update-entry figure { margin:0; }
+  body:has(.app-bar) .updates-page .update-entry img { width:100%; height:auto; }
+  body:has(.app-bar) .settings-toolbar { position:sticky; z-index:15; top:8px; margin:0 0 12px auto; width:max-content; max-width:100%; }
+  body:has(.app-bar) .settings-form { max-width:none; }
+  body:has(.app-bar) .settings-group { border-radius:10px; }
+  body:has(.app-bar) .settings-group>summary { min-height:46px; padding:11px 14px; }
+  body:has(.app-bar) .settings-group-body .fields { gap:12px 16px; }
+  body:has(.app-bar) .settings-group-body p { max-width:82ch; }
+  body:has(.app-bar) .insight-overview { display:grid; grid-template-columns:120px minmax(0,1fr); align-items:center; gap:18px; }
+  body:has(.app-bar) .insight-row { display:grid; grid-template-columns:minmax(140px,.8fr) minmax(140px,1.2fr) minmax(120px,.8fr); align-items:center; gap:12px; }
+  body:has(.app-bar) .insight-row progress { width:100%; }
+  body:has(.app-bar) .calendar-page>section { margin:0; }
+  body:has(.app-bar) .calendar-page>section:last-child { grid-column:1/-1; }
+  body:has(.app-bar) .settings-layout { display:grid; grid-template-columns:220px minmax(0,1fr); gap:20px; align-items:start; }
+  body:has(.app-bar) .settings-nav { position:sticky; top:16px; }
+  body:has(.app-bar) .calendar-page { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(300px,.8fr); gap:16px; align-items:start; }
+  body:has(.app-bar) .calendar-page>header { grid-column:1/-1; }
+  body:has(.app-bar) .calendar-page>header h1 { margin-bottom:5px; }
+}
+
+@media (max-width: 1099px) {
+  body:has(.app-bar) .app-bar { position:sticky; top:0; z-index:30; }
+  body:has(.app-bar) .workspace-tools { position:absolute; }
+}
+
+@media (max-width: 760px) {
+  body:has(.app-bar) .app-bar nav { display:flex; overflow-x:auto; padding-bottom:4px; }
+  body:has(.app-bar) .app-bar nav::before { display:none; }
+  body:has(.app-bar) .app-bar nav a { white-space:nowrap; }
+  body:has(.app-bar) .dashboard-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
+  body:has(.app-bar) .dashboard-stat-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  body:has(.app-bar) .plan-grid { grid-template-columns:1fr; }
+  body:has(.app-bar) .settings-layout { display:block; }
+  body:has(.app-bar) .calendar-page { display:block; }
+  body:has(.app-bar) .updates-page .update-entry { display:block; }
+  body:has(.app-bar) .settings-toolbar { position:static; width:100%; }
+}
+
+.workload-spark h2 { margin:0 0 12px; font-size:1.1rem; }
+.workload-bars { display:grid; gap:7px; }
+.workload-bar-item { display:grid; grid-template-columns:34px minmax(0,1fr) 22px; align-items:center; gap:9px; font-size:.78rem; }
+.workload-bar-item>span { color:var(--muted); }
+.workload-bar-item strong { text-align:right; font-size:.78rem; }
+.workload-bar-track { height:9px; border-radius:99px; background:var(--neutral-100); overflow:hidden; }
+.workload-bar-track i { display:block; width:var(--bar); height:100%; background:var(--success); border-radius:inherit; }
+.dashboard-stat-row .dashboard-stat:nth-child(2) strong { color:var(--danger); }
+@media(max-width:760px) {
+  body:has(.app-bar) .insight-row { grid-template-columns:1fr; gap:5px; }
+  body:has(.app-bar) .insight-overview { grid-template-columns:88px minmax(0,1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.app-bar) *, body:has(.app-bar) *::before, body:has(.app-bar) *::after { scroll-behavior:auto!important; }
+}

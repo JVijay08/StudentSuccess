@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#18283d"><title>{{ seo.title }}</title>
+  {% include '_accessibility_head.html' %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css', v='20270101-about') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/landing_refinements.css', v='20270101') }}">
+</head>
+<body class="fieldnotes-landing about-page">
+  {% include '_accessibility_body.html' %}
+  <main id="main-content">
+    <nav class="landing-nav" aria-label="Primary navigation">
+      <a class="brand" href="{{ nav_url('main.home') }}">StudentSuccess</a>
+      <div class="landing-links"><a href="{{ url_for('main.home') }}#features">Features</a><a aria-current="page" href="{{ url_for('seo.about') }}">About</a><a href="{{ nav_url('auth.login') }}">Sign in</a></div>
+    </nav>
+    <section class="about-story" aria-labelledby="about-title">
+      <div class="about-heading"><p class="eyebrow">THE PERSON BEHIND THE PLANNER</p><h1 id="about-title">About the Developer</h1><p class="developer-name"><span class="developer-stamp" aria-hidden="true">JV</span>Jayesh Vijay</p><p class="landing-small">High school student · Independent developer</p></div>
+      <div class="about-copy">
+        <p>I'm Jayesh, a high school student interested in computer science. I started StudentSuccess because keeping classes, assignments, and deadlines straight can get messy. I wanted a planner that helps make the next step easier to see.</p>
+        <p>I designed and built it with Python, Flask, JavaScript, and PostgreSQL. Feedback from students has helped me improve how coursework is planned, how tasks are organized, and how the site feels to use.</p>
+        <a class="primary-action" href="{{ nav_url('auth.register') }}">Try StudentSuccess</a>
+        <a class="about-github" href="https://github.com/JVijay08/StudentSuccess" target="_blank" rel="noopener noreferrer">View the project on GitHub</a>
+      </div>
+    </section>
+  </main>
+  {% include '_legal_footer.html' %}
+</body>
+</html>

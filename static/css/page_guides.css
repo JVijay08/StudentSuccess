@@ -13,3 +13,14 @@
 #page-guide-status:empty{display:none}.page-guide-next{display:inline-block;min-height:30px;font-weight:600}
 .quick-guide-main{max-width:900px;margin:32px auto;padding:0 24px}.guide-topics{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.guide-reference{scroll-margin-top:24px;margin:24px 0;padding:24px}
 @media(max-width:480px){.page-guide-card{padding:20px}.page-guide-launch{padding:0 16px}.quick-guide-main{padding:0 16px}}
+.quick-guide-main { max-width:1000px; }
+.quick-guide-main>header { margin-bottom:16px; }
+.guide-search-label { display:block; font-weight:650; margin-bottom:5px; }
+#guide-search { width:min(100%,560px); min-height:44px; padding:10px 12px; }
+.guide-topics { display:flex; flex-wrap:wrap; gap:7px; margin:12px 0; }
+.guide-topics button { min-height:38px; padding:7px 11px; }
+.guide-topics button[aria-current="page"] { background:var(--primary-100); border-color:var(--blue); color:var(--ink); }
+.guide-reference { max-width:760px; }
+.guide-reference .page-guide-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding:0; list-style:none; }
+.guide-reference .page-guide-steps>li { display:flex; align-items:flex-start; gap:10px; }
+@media(max-width:760px) { .guide-reference .page-guide-steps { grid-template-columns:1fr; } }

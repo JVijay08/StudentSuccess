@@ -1,0 +1,34 @@
+body.fieldnotes-landing:not(.about-page) .landing-section { padding-block:12px; }
+body.fieldnotes-landing:not(.about-page) .landing-feature-list { margin:8px 0 10px; }
+body.fieldnotes-landing:not(.about-page) .landing-feature-list>div { padding:12px 14px; }
+body.fieldnotes-landing:not(.about-page) .legal-footer { margin-top:10px; }
+.about-story { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(30px,7vw,100px); align-items:start; padding:clamp(44px,9vh,100px) 0; }
+.about-story h1 { max-width:12ch; margin:0 0 28px; font-size:clamp(2.5rem,5vw,4rem); }
+.about-story .developer-name { margin:0; }
+.about-copy { max-width:66ch; padding-top:14px; }
+.about-copy p { margin:0 0 20px; font-size:1.08rem; line-height:1.75; }
+.about-copy .primary-action { margin-top:10px; }
+.about-github { display:inline-block; margin:10px 0 0 18px; }
+.about-page .legal-footer { margin-top:0; }
+.landing-task-tryout { align-self:center; }
+.landing-task-form input, .landing-task-form select { width:100%; }
+.landing-sample-result li { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:10px; }
+.landing-sample-result li span { text-align:right; }
+@media (min-width:761px) and (max-height:800px) {
+  body.fieldnotes-landing:not(.about-page) main { padding-inline:clamp(22px,4vw,60px); }
+  body.fieldnotes-landing:not(.about-page) .landing-nav { padding-block:5px; }
+  body.fieldnotes-landing:not(.about-page) .landing-hero { padding-block:10px; }
+  body.fieldnotes-landing:not(.about-page) .landing-hero h1 { font-size:clamp(2.25rem,3vw,2.85rem); }
+  body.fieldnotes-landing:not(.about-page) .landing-section { padding-block:7px; }
+  body.fieldnotes-landing:not(.about-page) .landing-feature-list>div { padding:9px 12px; }
+  body.fieldnotes-landing:not(.about-page) .legal-footer { padding-block:0; }
+}
+@media (max-width:760px) {
+  .about-story { grid-template-columns:1fr; gap:12px; padding:32px 0; }
+  .about-story h1 { margin-bottom:16px; }
+  .about-copy { padding-top:0; }
+  .about-copy p { font-size:1rem; line-height:1.65; }
+  .about-github { display:block; margin:18px 0 0; }
+  .landing-sample-result li { grid-template-columns:1fr; gap:0; }
+  .landing-sample-result li span { text-align:left; }
+}
