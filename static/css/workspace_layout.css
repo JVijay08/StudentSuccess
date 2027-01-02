@@ -1,0 +1,174 @@
+html:has(body>.legal-footer) { background-color:var(--paper) }
+body:has(>.legal-footer) {min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body:has(>.legal-footer)>.legal-footer {margin-top:auto;flex-shrink:0}
+body main :is(.update-entry,.technical-entry,.planned-list>li,.daily-task-list>li,#focus-picker [role=status]:not(:empty),.course-card,.task-card) {
+ background:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:8px;overflow-wrap:anywhere
+}
+body main :is(.actions,.header-actions,.focus-controls,.queue-tools,.draft-switch,.update-search,.task-search) {
+ display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px
+}
+body main .focus-controls label {flex:1 1 135px}
+body main .focus-controls select {width:100%}
+body main .draft-switch {margin-block:12px;align-items:start}
+.draft-switch details[open] a {display:block;padding:8px}
+.draft-switch [aria-current],#notice-contents [aria-current] {font-weight:700;text-decoration:underline;text-decoration-thickness:2px}
+body main .update-entry img {max-width:100%;height:auto}
+body.signin-page .signin-password-wrap .password-toggle:is(:hover,:focus,:active) {transform:translateY(-50%)}
+body main :is(.account-sheet,.panel,.year-card,.task-card,.course-card,.update-entry) {min-width:0}
+body main :is(input,select,textarea,progress,img) {max-width:100%;min-width:0}
+body main :is(.legal-sheet,.comparison-card,.study-insights) {overflow-wrap:anywhere}
+body main .legal-sheet table {display:block;overflow:auto}
+body main .legal-sheet h2 {scroll-margin-top:24px}
+body main .legal-sheet section {padding:14px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;background:var(--white)}
+body main #notice-contents {position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto}
+body:has(.app-bar) .app-bar {overflow-y:auto}
+body:has(.app-bar) .workspace-tools>details>summary svg {display:none}
+body:has(.app-bar) .workspace-tools>details>summary {width:auto;display:flex;align-items:center;padding-inline:12px;gap:6px}
+body:has(.app-bar) .workspace-tools>details>summary::after {content:'⌃'}
+body #park-dialog {width:min(450px,94vw);padding:18px;max-height:85dvh;overflow:auto}
+body #park-dialog textarea {width:100%}
+body :focus-visible {outline:3px solid var(--blue);outline-offset:3px}
+@media(min-width:1100px){
+ body:has(.app-bar) .workspace-tools {inset:auto auto 18px 16px;width:214px}
+ body:has(.app-bar) .workspace-tools .utility-panel {inset:auto auto 100% 0;max-height:75dvh;overflow:auto}
+ body:has(.app-bar) .app-bar {padding-bottom:88px}
+ body:has(.app-bar) .workspace-tools>details>summary {justify-content:space-between}
+ body:has(.app-bar) .plan-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+ body:has(.app-bar) .year-heading {display:grid;gap:6px}
+ body:has(.app-bar) .year-card {grid-column:auto;padding:12px}
+ body main .comparison-card {display:flex;flex-direction:column}
+ body main .comparison-card dl {margin-top:auto}
+ body main .task-card.streamlined-task {padding:10px 14px;gap:12px}
+ body main .task-card.streamlined-task p {line-height:1.35}
+ body main .task-card.streamlined-task .actions {align-self:center}
+ body main .study-insights[open] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ body main .study-insights[open]>summary {grid-column:1/-1}
+}
+@media(max-width:1099px){
+ body:has(.app-bar) .app-bar {position:fixed;inset:auto 0 0;width:100%;height:auto;display:block;padding:4px 0 env(safe-area-inset-bottom);background:var(--white);border-top:1px solid var(--line);z-index:40}
+ body:has(.app-bar) .app-bar .brand {display:none}
+ body:has(.app-bar) .app-bar nav {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:80%;margin:0;padding:0;gap:0;overflow:visible}
+ body:has(.app-bar) .app-bar nav a {min-height:52px;display:grid;place-items:center;text-align:center;white-space:normal;font-size:.82rem;padding:3px;margin:0;overflow-wrap:anywhere}
+ body:has(.app-bar) .workspace-tools {position:fixed;inset:auto 0 env(safe-area-inset-bottom) auto;width:20%;z-index:42}
+ body:has(.app-bar) .workspace-tools>details>summary {justify-content:center;min-height:52px;padding:2px}
+ body:has(.app-bar) .workspace-tools .utility-panel {position:fixed;inset:auto 0 calc(60px + env(safe-area-inset-bottom)) auto;width:min(100%,390px);max-height:70dvh;overflow:auto}
+ body:has(.app-bar) {padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ html:has(.app-bar) {scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ body main #notice-contents {position:static;max-height:none}
+ #notice-contents:has(select) :is(ul,strong) {display:none}
+ body main .notice-layout {display:block}
+ body main .plan-grid,body main .dashboard-layout {display:grid;grid-template-columns:minmax(0,1fr)}
+ body main :is(.task-search,.focus-controls,.fields,.quick-controls,.landing-task-form) {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+ body main :is(.task-search,.focus-controls,.fields,.quick-controls,.landing-task-form)>* {grid-column:1;max-width:100%}
+ body :is(button,input,select,textarea,summary,.button,.utility-panel a) {min-height:44px;font-size:max(1rem,16px)}
+ body main :is(.update-search,.guide-topics,.settings-nav) {display:flex;flex-wrap:nowrap;overflow:auto;gap:10px;padding:6px}
+ body main :is(.update-search,.guide-topics,.settings-nav)>* {flex:none;max-width:85vw}
+ body #park-dialog {margin:auto auto 0;width:100%;max-width:none;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+ body main :is(.table-wrap,.comparison-grid,.evidence-table) {overflow-x:auto;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ body * {animation-duration:0s!important;transition-duration:0s!important}
+}
+body main .settings-nav {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+body main .settings-nav button[aria-pressed=true] {border-color:var(--blue);box-shadow:inset 0 -3px var(--blue)}
+body main .update-search[hidden],body main .task-search[hidden],body main .focus-controls[hidden] {display:none}
+body main .term-course {padding:14px;border:1px solid var(--line);background:var(--white);border-radius:10px}
+body main .task-menu-panel {max-height:65dvh;overflow:auto}
+body main .task-menu-panel summary {padding-block:8px}
+body main .task-card.streamlined-task:has(.task-menu[open]) {overflow:visible;z-index:5}
+body main .task-search:has(input) {align-items:end}
+body main .task-search label {flex:1 1 180px}
+body main #focus-picker form [role=status]:not(:empty) {border-inline-start:3px solid var(--blue);padding:10px 14px;background:var(--primary-50)}
+body main .draft-switch details[open] {max-height:35dvh;overflow:auto}
+body main .draft-switch summary {cursor:pointer;padding:8px}
+body main .study-insights>details[open] {padding:14px}
+body main .insight-row {grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+body main .insight-row strong {overflow-wrap:anywhere}
+body main .feature-note {padding:10px 14px}
+
+
+body main .signin-password-wrap [data-password-toggle] {transform:translateY(-50%)}
+body:has(.app-bar) main.calendar-page>.calendar-copies.panel {grid-column:auto}
+body:has(.app-bar) main.calendar-page>:is(.feature-note,header) {grid-column:1/-1}
+body:has(.app-bar) .workspace-tools>details>summary::after {content:'+'}
+body:has(.app-bar) .workspace-tools>details[open]>summary::after {content:'−'}
+@media(max-width:1099px){
+ body main .settings-nav {flex-wrap:nowrap;overflow-x:auto}
+ body main .settings-nav button {flex:none}
+ body main .insight-row,body main .explorer-layout,body main .term-grid {grid-template-columns:minmax(0,1fr)}
+ body main .filter-panel {position:static;max-height:none}
+ body:has(.app-bar) #tutorial-guide {bottom:calc(68px + env(safe-area-inset-bottom));max-height:48dvh}
+ body:has(.app-bar) .workspace-tools .utility-panel a {display:block}
+ body:has(.app-bar) .workspace-tools>details>summary {margin:0;width:100%}
+ body:has(.app-bar) .app-bar nav a {margin:0}
+ body main .task-card.streamlined-task .actions {display:flex;flex-wrap:wrap;gap:8px}
+ body main .task-card.streamlined-task .actions form {flex:1 1 95px}
+ body main .task-card.streamlined-task .actions button {width:100%}
+}
+body .account-sheet .register-secret {position:relative;display:block}
+body .account-sheet .register-secret input {padding-inline-end:9rem;width:100%;min-height:50px}
+body .account-sheet .register-secret button[data-password-toggle] {position:absolute;inset:50% 4px auto auto;transform:translateY(-50%);margin:0;min-height:44px;padding:4px 8px;font-size:.9rem}
+body .account-sheet .register-secret button[data-password-toggle]:is(:hover,:focus,:active) {transform:translateY(-50%)}
+body main .term-workload+progress {width:100%;height:10px}
+body main .term-grid {align-items:start}
+body main .update-entry details[open] {grid-column:1/-1}
+body main .settings-group[open]>summary {font-weight:700}
+body main .settings-toolbar.has-changes {box-shadow:0 0 0 2px var(--blue)}
+body main .draft-switch a {display:inline-flex;align-items:center;min-height:44px}
+body main .draft-switch details[open] a {display:block}
+body main .draft-switch details[open] {min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){
+ body main .ai-planner .fields,body main .ai-steps,body main .task-entry .fields {display:grid;grid-template-columns:minmax(0,1fr)}
+ body main .task-search label {flex-basis:100%}
+ body main .settings-toolbar {display:flex;flex-wrap:wrap;justify-content:space-between}
+ body main .term-course .course-actions {display:flex;flex-wrap:wrap;gap:10px}
+ body main .register-secret input {padding-inline-end:5rem}
+ body main .register-secret button[data-password-toggle] {white-space:normal}
+ body main .account-sheet .register-secret {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ body main .account-sheet .register-secret button[data-password-toggle]:is(:enabled,:disabled,:hover,:focus) {position:static;transform:none;max-width:8rem}
+ body main .account-sheet .register-secret input {padding-inline:8px}
+}
+body main #focus-picker [role=status]:not(:empty) {border-inline-start:3px solid var(--blue);padding:10px 14px;background:var(--primary-50)}
+body main .update-entry {border:1px solid var(--line);padding:16px;margin-block:12px;background:var(--white);border-radius:10px}
+body main .update-entry summary {padding:8px}
+body main .update-entry details img {display:block;width:100%;height:auto}
+body main .task-card.streamlined-task .task-menu-panel {padding:12px}
+body main .task-card.streamlined-task .task-menu-panel a {display:block;padding:8px}
+body main .settings-toolbar.has-changes {background:var(--white);border:2px solid var(--blue)}
+body main .settings-group[open] {padding-inline:12px}
+body main .term-card details[open] {padding:12px}
+body main .dashboard-secondary>.panel {margin-block:0}
+body main .dashboard-primary .focus-card {padding:16px 20px}
+body main .dashboard-primary .focus-card .priority-list {margin-block:6px}
+body main .dashboard-primary .focus-card .priority-item {padding-block:10px}
+body main .dashboard-primary .focus-card .task-overview-meta {margin-block:4px}
+body main .dashboard-primary .focus-card .recommendation-reason {padding:7px 10px;border-inline-start:3px solid var(--blue)}
+body main .ai-planner .fields {gap:12px}
+body main .ai-planner .fields>* {min-width:0}
+body main .ai-planner .ai-confirm {padding:12px}
+body main .ai-planner .ai-steps {overflow-wrap:anywhere}
+body main .ai-planner .panel>details[open] {padding:12px}
+body main .streamlined-task .actions {gap:8px}
+@media(max-width:1099px){
+ body main .course-grid,body main .compare-grid {grid-template-columns:minmax(0,1fr)}
+ body main .dashboard-primary .focus-card {padding:14px}
+ body main .dashboard-primary .focus-card .task-primary-actions form {display:flex;flex-wrap:wrap;gap:8px}
+ body main .dashboard-primary .focus-card .task-primary-actions button {flex:1 1 140px}
+ body main .ai-planner .fields>* {grid-column:1}
+ body main .task-card .task-menu-panel {width:min(85vw,335px)}
+}
+@media(max-width:1099px){
+ body:has(.app-bar) .tutorial-guide.is-docked {bottom:calc(68px + env(safe-area-inset-bottom))}
+ body:has(.app-bar) .tutorial-guide.is-docked .tutorial-content {max-height:25dvh;overflow:auto}
+ body:has(.app-bar) .workspace-tools>details>.utility-panel {background:var(--white);padding:14px;border-radius:14px 14px 0 0}
+ body:has(.app-bar) .workspace-tools .utility-panel :is(button,a) {width:100%;padding-block:12px;text-align:left}
+ body main .task-card.streamlined-task .actions {justify-content:start}
+ body main .update-search label {white-space:nowrap}
+}
+@media(min-width:1100px){
+ body:has(.app-bar) main .course-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+ body:has(.app-bar) main .term-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+ body main .settings-toolbar#settings-save-bar {display:flex;gap:14px;align-items:center;justify-content:space-between}
+ body main .settings-toolbar#settings-save-bar.has-changes {border-inline-start:4px solid var(--blue);padding-inline:14px}
+ body main .task-card.streamlined-task .task-menu-panel {max-width:min(420px,60vw)}
+}

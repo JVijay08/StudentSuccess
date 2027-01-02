@@ -60,7 +60,19 @@ def main():
                         failures.append('desktop workspace rail is not fixed')
                     if page.locator('#main-content').evaluate('(el) => el.getBoundingClientRect().left') < 240:
                         failures.append('workspace content is underneath the rail')
-                page.evaluate("document.documentElement.dataset.theme='dark'")
+                for theme in ['light','dark','high-contrast']:
+                    for target in ['/dashboard','/tasks','/terms','/courses/plan','/courses','/dashboard?view=insights','/tasks/ai/new','/settings','/help','/updates','/privacy','/cookies','/accessibility','/data-deletion','/terms-of-service','/calendar']:
+                        response = page.goto(origin + target)
+                        if response.status >= 400: failures.append(target)
+                        page.evaluate('(theme) => document.documentElement.dataset.theme=theme', theme)
+                        if page.evaluate('document.documentElement.scrollWidth > innerWidth + 1'):
+                            failures.append(f'{target} overflow {theme} {width}')
+                    page.goto(origin + '/dashboard')
+                    if page.locator('#page-guide[open]').count(): page.keyboard.press('Escape')
+                    page.locator('#workspace-tools summary').first.click(timeout=3500)
+                    assert page.locator('.utility-panel').is_visible()
+                    page.keyboard.press('Escape')
+                    assert not page.locator('.utility-panel').is_visible()
                 page.goto(origin + '/tasks')
                 if page.evaluate('document.documentElement.scrollWidth > innerWidth + 1'):
                     failures.append(f'dark tasks horizontal overflow at {width}')

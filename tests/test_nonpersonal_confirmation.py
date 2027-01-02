@@ -38,7 +38,7 @@ def test_full_workspace_retains_catalog_comparison_and_plan(app):
     create(client)
     dashboard = client.get("/dashboard", follow_redirects=True)
     assert b'class="focus-card"' in dashboard.data
-    assert re.search(rb'href="/courses/plan(?:\?[^"]*)?">Course load</a>', dashboard.data)
+    assert re.search(rb'href="/courses/plan(?:\?[^"]*)?">Course plan</a>', dashboard.data)
     assert b"Course catalog" not in dashboard.data
     plan = client.get("/courses/plan")
     assert re.search(rb'href="/courses(?:\?[^"]*)?">Choose courses</a>', plan.data)

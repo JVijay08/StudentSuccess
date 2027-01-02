@@ -253,3 +253,14 @@ def review(draft_id):
                 row['start_input'] = start
     selected = request.form.getlist("selected") if request.method == "POST" else [str(i) for i in range(len(rows))]
     return render_template("ai_review.html", task=task, draft=draft, rows=rows, selected=selected, errors=errors, is_new=is_new, due_input=due_input)
+
+@ai_bp.context_processor
+def draft_modes():
+    if request.endpoint not in {'ai.new_assignment', 'ai.plan'} or not getattr(g, 'current_user', None):
+        return {}
+    profile = g.current_user.profile
+    if not profile:
+        return {'draft_choices': []}
+    choices = Task.query.filter_by(student_profile_id=profile.id, status='not_started',
+                                   parent_task_id=None).order_by(Task.due_at, Task.id)
+    return {'draft_choices': [task for task in choices if eligible(task)]}

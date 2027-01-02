@@ -3,10 +3,10 @@
 <div class="app-bar"><a class="brand" href="{{ nav_url('main.dashboard') }}">StudentSuccess<span>{{ 'College planning' if ui_settings.academic_context == 'college' else 'High-school planning' }}</span></a><nav aria-label="Workspace navigation">{% for endpoint, label in [('main.dashboard','Today'),('tasks.tasks','Tasks'),('terms.plan' if ui_settings.academic_context=='college' else 'courses.course_plan','Terms' if ui_settings.academic_context=='college' else 'Course plan')] %}<a href="{{ nav_url(endpoint) }}"{% if (request.endpoint == endpoint and not (endpoint == 'main.dashboard' and request.args.get('view') in ['full','insights'])) or (endpoint == 'courses.course_plan' and request.blueprint in ['courses', 'terms']) or (endpoint == 'tasks.tasks' and request.blueprint in ['tasks', 'task_bulk', 'ai']) %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}<a href="{{ nav_url('main.dashboard', view='insights') }}" {% if request.endpoint=='main.dashboard' and request.args.get('view') in ['full','insights'] %}aria-current="page"{% endif %}>Insights</a></nav></div>
 <div class="workspace-tools">
   <details id="workspace-tools">
-    <summary aria-label="Settings menu" title="Settings menu">
+    <summary aria-label="Workspace utilities" title="Settings menu"><span>More</span>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9 3 1-1h4l1 1 .5 2 2 1 2-.5 1 1 2 3-.5 1.5-1.5 1v2l1.5 1 .5 1.5-2 3-1 1-2-.5-2 1-.5 2-1 1h-4l-1-1-.5-2-2-1-2 .5-1-1-2-3 .5-1.5 1.5-1v-2l-1.5-1L1 9.5l2-3 1-1 2 .5 2-1Z" transform="translate(1 0) scale(.9)"/><circle cx="12" cy="12" r="3.2"/></svg>
     </summary>
-    <div class="utility-panel" role="group" aria-label="Workspace options">
+    <div class="utility-panel" role="group" aria-label="Settings menu">
       <p>Workspace options</p><a href="{{ nav_url('settings.calendar_help') }}">Google Calendar <span>Add task deadlines</span></a>
       <a href="{{ nav_url('settings.settings') }}">Settings <span>Appearance, preferences &amp; account</span></a>
       <a href="{{ nav_url('help.index') }}">Quick Guide <span>Help for each page</span></a>

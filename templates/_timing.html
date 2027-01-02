@@ -17,7 +17,7 @@
   <details><summary>Subject patterns and history</summary>
     {% if timing.subjects %}<h3>Average start delay by subject</h3><p class="chart-key">Early &larr; On time &rarr; Late</p>{% for row in timing.subjects %}<div class="chart-row"><span>{{ row.title }}</span><div class="delay-track" aria-hidden="true"><i style="width:{{ row.width }}%;left:{{ 50 - row.width if row.value < 0 else 50 }}%"></i></div><span>{{ row.label }}</span></div>{% endfor %}{% else %}<p>Subject averages appear after two recorded starts in the same subject.</p>{% endif %}
     {% if start_history %}<div class="history-table"><table><caption>Recent completed tasks</caption><thead><tr><th scope="col">Task</th><th scope="col">Start delay</th><th scope="col">Completed</th></tr></thead><tbody>{% for entry in start_history %}<tr><td>{{ entry.title }}</td><td>{{ entry.delay_display }}</td><td>{{ entry.completed_at_display }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
-    {% if estimate_accuracy.overall %}<p>Overall duration: {{ estimate_accuracy.overall.rate }} times estimated.</p>{% endif %}
+    {% if estimate_accuracy.overall %}<p>Overall duration: {{ estimate_accuracy.overall.rate }} times estimated.</p><p>Average of actual minutes divided by estimated minutes for each eligible task. Saved minutes take priority. Otherwise elapsed time between start and completion includes breaks. A long session on a short estimate can raise the average.</p>{% endif %}
   </details>
   <details><summary>About these measurements</summary><p>Early starts count as on time. Median lateness is {{ timing.median_lateness }}. Charts use completed tasks and steps with timing data, excluding parent projects.</p></details>
 </section>

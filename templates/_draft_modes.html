@@ -1,0 +1,11 @@
+﻿<nav class="draft-switch" aria-label="Draft mode">
+  <a href="{{ nav_url('ai.new_assignment') }}" {% if request.endpoint=='ai.new_assignment' %}aria-current="page"{% endif %}>New assignments</a>
+  <details {% if request.endpoint=='ai.plan' %}open{% endif %}>
+    <summary>Steps for an assignment</summary>
+    {% for assignment in draft_choices %}
+      <a href="{{ nav_url('ai.plan', task_id=assignment.id) }}">{{ assignment.title }}</a>
+    {% else %}
+      <a href="{{ nav_url('tasks.tasks', _anchor='task-form') }}">Add an assignment to plan steps</a>
+    {% endfor %}
+  </details>
+</nav>

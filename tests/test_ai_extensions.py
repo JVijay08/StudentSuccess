@@ -40,7 +40,8 @@ def test_generated_metadata_validation(monkeypatch):
 
 
 def test_spread_preserves_minutes_avoids_conflicts_and_deadline():
-    first = datetime.now(timezone.utc).replace(second=0,microsecond=0) + timedelta(days=2)
+    # Keep both sessions within a local day and away from clock changes.
+    first = datetime.now(timezone.utc).replace(hour=16, minute=0, second=0, microsecond=0) + timedelta(days=2)
     busy = SimpleNamespace(status='not_started', planned_start_at=first, estimated_minutes=30, children=[])
     steps = [dict(title='Research and write', minutes=120)]
     result = spread(steps, first, 60, first+timedelta(days=3), [busy], 'America/New_York')

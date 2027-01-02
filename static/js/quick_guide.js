@@ -16,6 +16,9 @@
       if (button.dataset.guideKey === selected) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     });
+    document.querySelectorAll('.guide-topics details').forEach(group => {
+      group.hidden = !group.querySelector('button:not([hidden])');
+    });
     const noMatch = document.getElementById('guide-no-match');
     if (noMatch) noMatch.hidden = matches.length > 0;
   };
